@@ -114,3 +114,4 @@ the review log and the session 1 handoff, since fixed.
 | 12-22 | Review 11: docs/handoff-end-of-session-2 | changes-requested | 1 | 1 | 1 |
 | 12-22 | Review 12: docs/handoff-end-of-session-2 | changes-requested | 1 | 2 | 2 |
 | 12-22 | Review 13: docs/handoff-end-of-session-2 | changes-requested | 1 | 0 | 1 |
+| 12-22 | Review 14: docs/handoff-end-of-session-2 | approve | 0 | 0 | 0 |
