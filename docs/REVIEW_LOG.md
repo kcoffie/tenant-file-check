@@ -116,3 +116,18 @@ must: 0
 should: 0
 nit: 2
 ```
+
+## Review 11: branch `docs/handoff-end-of-session-2`, 12-22, before its PR was opened
+
+| Round | Verdict | Findings | Action |
+|---|---|---|---|
+| 11 | changes-requested (must 1, should 1, nit 1) | **must:** the escape total was too low: a row introduced in #14 and fixed in #15 was labelled "before PR". Should: nothing tested the "except N" sentence, or that "open for" agrees with the introduced and fixed columns. Nit: "session 2 handoff branch" goes stale at merge. | Fixed all three: row relabelled and totals recounted; two tests added, both seen failing first; the rows now give the exact branch name. |
+
+```
+REVIEW-SUMMARY
+ref: docs/handoff-end-of-session-2
+verdict: changes-requested
+must: 1
+should: 1
+nit: 1
+```

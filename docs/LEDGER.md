@@ -20,25 +20,26 @@ the right one.
 ## Scorecard
 | Gate | Caught | Should have caught |
 |---|---|---|
-| reviewer | 39 | 1 |
+| reviewer | 41 | 1 |
 | owner | 1 | 0 |
 | hook | 2 | 0 |
 | build | 2 | 23 |
-| test | 1 | 16 |
+| test | 1 | 18 |
 | mutation | 2 | 1 |
 | architect | 0 | 2 |
 | CI | 0 | 1 |
 | runtime | 0 | 0 |
-| **Escaped to main** | **10** | |
+| **Escaped to main** | **13** | |
 
-**Headline:** the reviewer caught 39 of 47; 16 of 47 should have been caught by a test; 10 reached main.
+**Headline:** the reviewer caught 41 of 49; 18 of 49 should have been caught by a test; 13 reached main.
 
-**What it says (12-22):** About half the findings (23 of 47) should never have been written: mostly docs and claims that
-said more than the code did, which the building agent should have checked. Tests missed 16 they
+**What it says (12-22):** About half the findings (23 of 49) should never have been written: mostly docs and claims that
+said more than the code did, which the building agent should have checked. Tests missed 18 they
 should have caught, and the code bugs that mattered were all test gaps: the tests were written for
-a model that behaves, not one that cites the wrong field. Every escape to main predates running the
-review before the PR (REQ-011) except two: the branch-name gap, documented and still open, and a
-wrong branch count in the session 1 handoff, since fixed.
+a model that behaves, not one that cites the wrong field. Of the 13 escapes
+to main, 8 were introduced before CI required a recorded review (REQ-011, #13) and 5 in #13 or
+later: the branch-name gap, documented and still open, and four mistakes in the ledger, its tests
+and the session 1 handoff, since fixed.
 
 ## Defects
 | Found | Introduced in | Fixed in | What | Caught by | Should have been caught by | Open for |
@@ -83,13 +84,15 @@ wrong branch count in the session 1 handoff, since fixed.
 | 12-22 | #8 branch | #8 branch | Session-check mutant "always exit 0" survived: the same gap Review 3 found in the review gate, repeated | mutation | test (a recorded lesson, not applied) | before commit |
 | 12-22 | #8 branch | #8 branch | Nothing tested that `session_end.sh` acts on the handoff check's result | reviewer (mutation) | test | before PR |
 | 12-22 | #8 branch | #8 branch | Pacific time and the `next` output were untested; the exit-code test could flake at midnight | reviewer (mutation) | test | before PR |
-| 12-22 | #14 | #8 branch | The scorecard's prose numbers were typed by hand and untested | reviewer (mutation) | test | before PR |
+| 12-22 | #14 | #8 branch | The scorecard's prose numbers were typed by hand and untested | reviewer (mutation) | test | on main |
 | 12-22 | #8 branch | #8 branch | `git pull` and `gh` failures didn't reach the scripts' exit code; `gh` path hard-coded | reviewer | build | before PR |
 | 12-22 | #8 branch | #8 branch | The new ledger row had no `LOG.md` entry; merged rows still said "this branch" | reviewer | build | before PR |
 | 12-22 | how-i-start branch | how-i-start branch | README claimed prototype and product "can't drift apart"; the test checks shape, not values (tolerance $50 vs $24) | reviewer | build | before PR |
 | 12-22 | #17 | #17 | The handoff (and the builder's chat summaries) said "none since CI enforced the review"; one escape, the branch-name gap, came after | reviewer | build | before PR |
 | 12-22 | #17 | #17 | The handoff said "no other branches"; merged branches remained on origin (the count given, seven, was itself wrong: next row) | reviewer | build | before PR |
-| 12-22 | #17 | session 2 handoff branch | The corrected handoff said seven merged branches remained on origin; GitHub shows one did, the rest were deleted at merge | build | reviewer (it approved the count) | on main |
+| 12-22 | #17 | docs/handoff-end-of-session-2 | The corrected handoff said seven merged branches remained on origin; GitHub shows one did, the rest were deleted at merge | build | reviewer (it approved the count) | on main |
+| 12-22 | #15 | docs/handoff-end-of-session-2 | The #14 row fixed in #15 was labelled "before PR" though it was on main in between, so the escape total was too low | reviewer | test | on main |
+| 12-22 | #14 | docs/handoff-end-of-session-2 | The "every escape predates REQ-011 except N" sentence was typed by hand and untested | reviewer (mutation) | test | on main |
 
 ## Reviews
 | Date | Ref | Verdict | Must | Should | Nit |
@@ -104,3 +107,4 @@ wrong branch count in the session 1 handoff, since fixed.
 | 12-22 | Review 8: docs/how-i-start | approve | 0 | 1 | 0 |
 | 12-22 | Review 9: docs/handoff-end-of-session-1 | changes-requested | 1 | 1 | 0 |
 | 12-22 | Review 10: docs/handoff-end-of-session-1 | approve | 0 | 0 | 2 |
+| 12-22 | Review 11: docs/handoff-end-of-session-2 | changes-requested | 1 | 1 | 1 |

@@ -16,6 +16,7 @@ which should have, is scored in [`LEDGER.md`](LEDGER.md).
 | 8 | A comment line over 100 characters (#13) | pre-commit hook (ruff) | Shortened it |
 | 9 | Session-check mutant "always exit 0" survived (#8): the same gap as #7, a recorded lesson not applied | hand mutation | Added an exit-code test |
 | 10 | The session 1 handoff said seven merged branches remained on origin; only #10's did. Likely counted from stale local tracking refs. It passed Review 10 and reached main (#17) | checking each branch against GitHub before deleting | Handoff corrected; count branches with `git ls-remote --heads origin` |
+| 11 | The escape total was too low: a ledger row introduced in #14 and fixed in #15 was labelled "before PR", and the sentence counting late escapes was typed by hand | reviewer (Review 11) | Row relabelled; two tests now tie "open for" to the introduced and fixed columns and compute the sentence |
 
 ## Mutation checks (tests seen failing)
 | Code | Mutation | Tests that went red |
