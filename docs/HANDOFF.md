@@ -1,9 +1,14 @@
 # Handoff
 
-Last updated: 2026-12-22 (end of the first session)
+Last updated: 2026-12-22 (end of session 1, interview day)
 
 ## State
-- main at 5617313 (PRs #9 to #14 merged); this routine is on `feat/8-session-routine`, 88 tests.
+- main at 11c356c (PRs #9 to #16 merged, all issues closed); 88 tests, 13 requirements, all done.
+- Open: only this handoff's PR (opened at the end of session 1). Seven merged branches remain on origin, to delete when the owner
+  says.
+- Scorecard (`docs/LEDGER.md`, README): the reviewer caught 39 of 46; 16 of 46 should have been
+  caught by a test; 9 reached main. All but one before CI started enforcing the review (PR #13);
+  that one, the branch-name gap, is documented and still open (step 3).
 - Tests: all gates green (ruff, mypy strict, pytest with the eval gate); every test is tied to a
   requirement in `docs/REQUIREMENTS.md`.
 - **What runs:** `uv run tfc` on five synthetic tenant files with `claude-opus-5-5`: cited
@@ -14,6 +19,7 @@ Last updated: 2026-12-22 (end of the first session)
   2 seconds and $0.009 per file.
 
 ## Next session
+0. **Merge this handoff's PR** if it is still open (owner's word), then `git pull` on main.
 1. **Adversarial eval cases.** Add files and fake-model answers where the model cites the wrong
    field, the wrong document or a truncated value; the eval gate must show them as Needs review.
    Done when the ledger's "should have been a test" catches have matching eval cases.
@@ -27,6 +33,9 @@ Last updated: 2026-12-22 (end of the first session)
 6. **Ledger to JSON** for a dashboard tab, when there's time.
 
 ## Session record
+- 12-22 later: session routine (#15), "How I start a project" README section (#16), Reviews 7
+  to 10. Decided to keep the sample's $50 tolerance: the README uses the $50 vs $24 gap as the
+  example that values are stakeholder decisions.
 - 12-22: built the slice in one session: synthetic data, schema, model interface, citation check,
   rules, pipeline, CLI, dashboard, eval gate, requirements traceability, six fresh-context
   reviews, the review gate in CI (REQ-011), the gate ledger (REQ-012), this routine (REQ-013).
