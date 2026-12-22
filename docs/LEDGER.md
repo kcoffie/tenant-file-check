@@ -20,10 +20,10 @@ the right one.
 ## Scorecard
 | Gate | Caught | Should have caught |
 |---|---|---|
-| reviewer | 36 | 0 |
+| reviewer | 37 | 0 |
 | owner | 1 | 0 |
 | hook | 2 | 0 |
-| build | 1 | 20 |
+| build | 1 | 21 |
 | test | 1 | 16 |
 | mutation | 2 | 1 |
 | architect | 0 | 2 |
@@ -31,9 +31,9 @@ the right one.
 | runtime | 0 | 0 |
 | **Escaped to main** | **9** | |
 
-**Headline:** the reviewer caught 36 of 43; 16 of 43 should have been caught by a test; 9 reached main.
+**Headline:** the reviewer caught 37 of 44; 16 of 44 should have been caught by a test; 9 reached main.
 
-**What it says (12-22):** About half the findings (20 of 43) should never have been written: mostly docs and claims that
+**What it says (12-22):** About half the findings (21 of 44) should never have been written: mostly docs and claims that
 said more than the code did, which the building agent should have checked. Tests missed 16 they
 should have caught, and the code bugs that mattered were all test gaps: the tests were written for
 a model that behaves, not one that cites the wrong field. Every escape to main predates running the
@@ -85,6 +85,7 @@ review before the PR (REQ-011) except one: the branch-name gap, documented and s
 | 12-22 | #14 | #8 branch | The scorecard's prose numbers were typed by hand and untested | reviewer (mutation) | test | before PR |
 | 12-22 | #8 branch | #8 branch | `git pull` and `gh` failures didn't reach the scripts' exit code; `gh` path hard-coded | reviewer | build | before PR |
 | 12-22 | #8 branch | #8 branch | The new ledger row had no `LOG.md` entry; merged rows still said "this branch" | reviewer | build | before PR |
+| 12-22 | how-i-start branch | how-i-start branch | README claimed prototype and product "can't drift apart"; the test checks shape, not values (tolerance $50 vs $24) | reviewer | build | before PR |
 
 ## Reviews
 | Date | Ref | Verdict | Must | Should | Nit |
@@ -96,3 +97,4 @@ review before the PR (REQ-011) except one: the branch-name gap, documented and s
 | 12-22 | Review 5: docs/gate-ledger | changes-requested | 1 | 5 | 3 |
 | 12-22 | Review 6: docs/gate-ledger | approve | 0 | 4 | 3 |
 | 12-22 | Review 7: feat/8-session-routine | approve | 0 | 5 | 3 |
+| 12-22 | Review 8: docs/how-i-start | approve | 0 | 1 | 0 |

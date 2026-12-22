@@ -47,7 +47,8 @@ the stakeholders, put so they can answer it:
 | **Results by rule** | Which rule fails most, and is that a client problem or a rule problem? |
 
 Then the real pipeline is built to produce **the same data the prototype shows**: one results
-format, enforced by a test (REQ-009), so the prototype and the product can't drift apart.
+format, enforced by a test (REQ-009), so the prototype and the product can't drift apart in
+*shape*. Values are still decisions to align: the sample's $50 tolerance is not the product's $24.
 In this exercise step 2 was short, because the brief arrived written and there was no product owner
 to interview; on a real project this screen is what I'd bring to those conversations.
 
@@ -94,10 +95,10 @@ Full rows in [`docs/LEDGER.md`](docs/LEDGER.md); a test keeps this table in step
 
 | Gate | Caught | Should have caught |
 |---|---|---|
-| reviewer | 36 | 0 |
+| reviewer | 37 | 0 |
 | owner | 1 | 0 |
 | hook | 2 | 0 |
-| build | 1 | 20 |
+| build | 1 | 21 |
 | test | 1 | 16 |
 | mutation | 2 | 1 |
 | architect | 0 | 2 |
@@ -105,9 +106,9 @@ Full rows in [`docs/LEDGER.md`](docs/LEDGER.md); a test keeps this table in step
 | runtime | 0 | 0 |
 | **Escaped to main** | **9** | |
 
-**Headline:** the reviewer caught 36 of 43; 16 of 43 should have been caught by a test; 9 reached main.
+**Headline:** the reviewer caught 37 of 44; 16 of 44 should have been caught by a test; 9 reached main.
 
-About half the findings (20 of 43) should never have been written: mostly docs and claims that
+About half the findings (21 of 44) should never have been written: mostly docs and claims that
 said more than the code did, which the building agent should have checked. Tests missed 16 they
 should have caught, and the code bugs that mattered were all test gaps: the tests were written for
 a model that behaves, not one that cites the wrong field. Every escape to main predates running the
