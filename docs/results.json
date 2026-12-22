@@ -5,7 +5,7 @@
   "source": "real run",
   "model": "claude-opus-5-5",
   "prompt_version": "41536cff",
-  "generated_at": "2026-12-22T08:17:57-08:00",
+  "generated_at": "2026-12-22T08:29:58-08:00",
   "income_tolerance": 24.0
  },
  "files": [
@@ -62,7 +62,7 @@
    "overall": "Met",
    "input_tokens": 1462,
    "output_tokens": 172,
-   "seconds": 2.53,
+   "seconds": 2.37,
    "cost_usd": 0.00929,
    "document_text": "SYNTHETIC TEST DATA - not a real person, property or employer.\nTenant file T01 - Maple Court Apartments (fictional), Unit 101\n\n=== DOCUMENT: HUD-50059 Owner's Certification of Compliance ===\nSection A - Household\nHead of household: Avery Sample\nHousehold members: 2\nSection B - Certification\nType of action: Annual recertification\nEffective date: 01/01/2027\nSection C - Income\nTotal annual household income: $34,200.00\nSection D - Signatures\nHead of household signature: Avery Sample (signed)\nDate signed: 12/10/2026\nOwner/agent signature: Property Manager (signed)\n\n=== DOCUMENT: Verification of Employment ===\nEmployer: Lakeside Grocery (fictional)\nEmployee: Avery Sample\nPosition: Full-time\nGross annual earnings: $34,200.00\nVerified by: Payroll Office\nDate verified: 11/20/2026\n"
   },
@@ -119,7 +119,7 @@
    "overall": "Not met",
    "input_tokens": 1458,
    "output_tokens": 172,
-   "seconds": 2.22,
+   "seconds": 1.94,
    "cost_usd": 0.00927,
    "document_text": "SYNTHETIC TEST DATA - not a real person, property or employer.\nTenant file T02 - Maple Court Apartments (fictional), Unit 204\n\n=== DOCUMENT: HUD-50059 Owner's Certification of Compliance ===\nSection A - Household\nHead of household: Blake Example\nHousehold members: 3\nSection B - Certification\nType of action: Annual recertification\nEffective date: 01/01/2027\nSection C - Income\nTotal annual household income: $31,200.00\nSection D - Signatures\nHead of household signature: Blake Example (signed)\nDate signed: 12/08/2026\nOwner/agent signature: Property Manager (signed)\n\n=== DOCUMENT: Verification of Employment ===\nEmployer: Northgate Clinic (fictional)\nEmployee: Blake Example\nPosition: Full-time\nGross annual earnings: $38,400.00\nVerified by: Payroll Office\nDate verified: 11/18/2026\n"
   },
@@ -176,7 +176,7 @@
    "overall": "Met",
    "input_tokens": 1467,
    "output_tokens": 172,
-   "seconds": 2.14,
+   "seconds": 1.87,
    "cost_usd": 0.00931,
    "document_text": "SYNTHETIC TEST DATA - not a real person, property or employer.\nTenant file T03 - Maple Court Apartments (fictional), Unit 305\n\n=== DOCUMENT: HUD-50059 Owner's Certification of Compliance ===\nSection A - Household\nHead of household: Casey Placeholder\nHousehold members: 1\nSection B - Certification\nType of action: Annual recertification\nEffective date: 02/01/2027\nSection C - Income\nTotal annual household income: $27,560.00\nSection D - Signatures\nHead of household signature: Casey Placeholder (signed)\nDate signed: 01/12/2027\nOwner/agent signature: Property Manager (signed)\n\n=== DOCUMENT: Verification of Employment ===\nEmployer: Riverbend Transit (fictional)\nEmployee: Casey Placeholder\nPosition: Full-time\nGross annual earnings: $27,580.00\nVerified by: Payroll Office\nDate verified: 12/30/2026\n"
   },
@@ -233,7 +233,7 @@
    "overall": "Not met",
    "input_tokens": 1458,
    "output_tokens": 149,
-   "seconds": 1.8,
+   "seconds": 1.69,
    "cost_usd": 0.00881,
    "document_text": "SYNTHETIC TEST DATA - not a real person, property or employer.\nTenant file T04 - Maple Court Apartments (fictional), Unit 112\n\n=== DOCUMENT: HUD-50059 Owner's Certification of Compliance ===\nSection A - Household\nHead of household: Devon Testcase\nHousehold members: 4\nSection B - Certification\nType of action: Annual recertification\nEffective date: 01/01/2027\nSection C - Income\nTotal annual household income: $45,900.00\nSection D - Signatures\nHead of household signature: Devon Testcase (signed)\nDate signed: \nOwner/agent signature: Property Manager (signed)\n\n=== DOCUMENT: Verification of Employment ===\nEmployer: Hillcrest School District (fictional)\nEmployee: Devon Testcase\nPosition: Full-time\nGross annual earnings: $45,900.00\nVerified by: Payroll Office\nDate verified: 11/25/2026\n"
   },
@@ -290,7 +290,7 @@
    "overall": "Met",
    "input_tokens": 1465,
    "output_tokens": 172,
-   "seconds": 1.89,
+   "seconds": 2.04,
    "cost_usd": 0.0093,
    "document_text": "SYNTHETIC TEST DATA - not a real person, property or employer.\nTenant file T05 - Maple Court Apartments (fictional), Unit 410\n\n=== DOCUMENT: HUD-50059 Owner's Certification of Compliance ===\nSection A - Household\nHead of household: Emery Mockup\nHousehold members: 2\nSection B - Certification\nType of action: Annual recertification\nEffective date: 03/01/2027\nSection C - Income\nTotal annual household income: $22,880.00\nSection D - Signatures\nHead of household signature: Emery Mockup (signed)\nDate signed: 02/03/2027\nOwner/agent signature: Property Manager (signed)\n\n=== DOCUMENT: Verification of Employment ===\nEmployer: Pine Street Bakery (fictional)\nEmployee: Emery Mockup\nPosition: Full-time\nGross annual earnings: $22,880.00\nVerified by: Payroll Office\nDate verified: 01/15/2027\n"
   }

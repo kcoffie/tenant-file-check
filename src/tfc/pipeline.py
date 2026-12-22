@@ -17,8 +17,8 @@ def _label(text: str, label: str) -> str:
     return match.group(1).strip() if match else ""
 
 
-def _field(value: CitedValue, lines: list[str]) -> FieldResult:
-    check = check_citation(value, lines)
+def _field(name: str, value: CitedValue, lines: list[str]) -> FieldResult:
+    check = check_citation(value, lines, name)
     return FieldResult(
         text=value.text,
         document=value.document,
@@ -32,7 +32,7 @@ def _field(value: CitedValue, lines: list[str]) -> FieldResult:
 def _guarded(
     rule: str, inputs: dict[str, FieldResult], apply: Callable[[], RuleResult]
 ) -> RuleResult:
-    """A rule only runs on values whose citations checked out and parse cleanly."""
+    """A rule only runs on values whose citations checked out."""
     for name, field in inputs.items():
         if not field.citation_ok:
             return RuleResult(
@@ -53,10 +53,10 @@ def check_file(path: Path, model: Model) -> FileResult:
 
     ex = result.extraction
     fields = {
-        "certified_income": _field(ex.certified_income, lines),
-        "verified_income": _field(ex.verified_income, lines),
-        "effective_date": _field(ex.effective_date, lines),
-        "signature_date": _field(ex.signature_date, lines),
+        "certified_income": _field("certified_income", ex.certified_income, lines),
+        "verified_income": _field("verified_income", ex.verified_income, lines),
+        "effective_date": _field("effective_date", ex.effective_date, lines),
+        "signature_date": _field("signature_date", ex.signature_date, lines),
     }
     f = fields  # short name for the lines below
     certified = parse_money(f["certified_income"].text) if f["certified_income"].text else None
