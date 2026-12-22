@@ -4,7 +4,7 @@ Last updated: 2026-12-22 (end of session 1, interview day)
 
 ## State
 - main at 11c356c (PRs #9 to #16 merged, all issues closed); 88 tests, 13 requirements, all done.
-- Open: only this handoff's PR. Seven merged branches remain on origin, to delete when the owner
+- Open: only this handoff's PR (opened at the end of session 1). Seven merged branches remain on origin, to delete when the owner
   says.
 - Scorecard (`docs/LEDGER.md`, README): the reviewer caught 39 of 46; 16 of 46 should have been
   caught by a test; 9 reached main. All but one before CI started enforcing the review (PR #13);
@@ -34,7 +34,7 @@ Last updated: 2026-12-22 (end of session 1, interview day)
 
 ## Session record
 - 12-22 later: session routine (#15), "How I start a project" README section (#16), Reviews 7
-  and 8. Decided to keep the sample's $50 tolerance: the README uses the $50 vs $24 gap as the
+  to 10. Decided to keep the sample's $50 tolerance: the README uses the $50 vs $24 gap as the
   example that values are stakeholder decisions.
 - 12-22: built the slice in one session: synthetic data, schema, model interface, citation check,
   rules, pipeline, CLI, dashboard, eval gate, requirements traceability, six fresh-context

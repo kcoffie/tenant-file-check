@@ -101,3 +101,4 @@ review before the PR (REQ-011) except one: the branch-name gap, documented and s
 | 12-22 | Review 7: feat/8-session-routine | approve | 0 | 5 | 3 |
 | 12-22 | Review 8: docs/how-i-start | approve | 0 | 1 | 0 |
 | 12-22 | Review 9: docs/handoff-end-of-session-1 | changes-requested | 1 | 1 | 0 |
+| 12-22 | Review 10: docs/handoff-end-of-session-1 | approve | 0 | 0 | 2 |
