@@ -78,9 +78,11 @@ Full rows in [`docs/LEDGER.md`](docs/LEDGER.md); a test keeps this table in step
 
 **Headline:** the reviewer caught 31 of 37; 12 of 37 should have been caught by a test; 9 reached main.
 
-The tests are the weak gate: they were written for a model that behaves, not one that cites the
-wrong field. Every escape to main predates running the review before the PR (REQ-011) except one:
-the branch-name gap, documented and still open.
+About half the findings (18 of 37) should never have been written: mostly docs and claims that
+said more than the code did, which the building agent should have checked. Tests missed 12 they
+should have caught, and the code bugs that mattered were all test gaps: the tests were written for
+a model that behaves, not one that cites the wrong field. Every escape to main predates running the
+review before the PR (REQ-011) except one: the branch-name gap, documented and still open.
 
 ## Why the dashboard came first
 On a real AI project, stakeholders react to a screen, not to a pipeline. The dashboard is what an

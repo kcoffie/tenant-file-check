@@ -2,7 +2,8 @@
 
 Purpose: measure whether the gates do their jobs. For every defect, record the gate that caught
 it and the gate that *should* have caught it earlier. If the reviewer keeps catching what a test
-should have, the tests are the weak gate. Anything that reached main is a gate failure.
+should have, the tests are the weak gate; if `build` should have caught it, the builder
+wrote something it should have checked. Anything that reached main is a gate failure.
 
 **Counting unit:** one row per defect: each logged must or should finding from a review
 (`REVIEW_LOG.md`), and each break caught while building (`LOG.md`). Nits and environment
@@ -32,10 +33,11 @@ the right one.
 
 **Headline:** the reviewer caught 31 of 37; 12 of 37 should have been caught by a test; 9 reached main.
 
-**What it says (12-22):** the reviewer is carrying the load, and much of what it caught should
-have been a test: the tests were written for a model that behaves, not one that cites the wrong
-field. Every escape came from before the review ran ahead of the PR (REQ-011) except one: the
-branch-name gap, documented and still open.
+**What it says (12-22):** About half the findings (18 of 37) should never have been written: mostly docs and claims that
+said more than the code did, which the building agent should have checked. Tests missed 12 they
+should have caught, and the code bugs that mattered were all test gaps: the tests were written for
+a model that behaves, not one that cites the wrong field. Every escape to main predates running the
+review before the PR (REQ-011) except one: the branch-name gap, documented and still open.
 
 ## Defects
 | Found | Introduced in | Fixed in | What | Caught by | Should have been caught by | Open for |
