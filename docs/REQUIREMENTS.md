@@ -15,6 +15,6 @@ Status is `planned` until the code lands, then `done`.
 | REQ-005 | Rule: certified income matches verified income within a tolerance | Plain Python, no model; Met / Not met / Needs review with a reason | done |
 | REQ-006 | Rule: the signature date is present and on or before the effective date | Plain Python, no model; Met / Not met / Needs review with a reason | done |
 | REQ-007 | Output: a table per file with Met / Not met / Needs review, the citation, and tokens and seconds per file | `uv run tfc` prints it and writes a run log line per file | done |
-| REQ-008 | Eval: the run over the five files gives the labelled results | Fake-model run matches `data/expected.json`; real-model result recorded in the README | planned |
+| REQ-008 | Eval: the run over the five files gives the labelled results | Fake-model run matches `data/expected.json`; real-model result recorded in the README | done |
 | REQ-009 | The dashboard and the pipeline share one results format | `docs/sample-results.json` and `docs/results.json` both validate against the same pydantic model | done |
 | REQ-010 | Nothing secret or real in the repo | `.env` is git-ignored; data files are marked synthetic | done |

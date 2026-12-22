@@ -83,4 +83,21 @@ cd docs && python3 -m http.server   # dashboard at http://localhost:8000
 ```
 
 ## Results
-*Filled in after the real run: what runs, what broke, and the numbers.*
+Real model (`claude-opus-5-5`, prompt `41536cff`) on all 5 files, run 3 times on 12-22:
+
+| Measure | Result |
+|---|---|
+| Planted defects caught | **2 of 2** in every run (T02 income mismatch, T04 missing signature date) |
+| False alarms | **0** (T03's $20 gap stays inside the $24 tolerance) |
+| Citations verified | 19 of 19 values per run; the one blank (T04 signature) was correctly reported as blank |
+| Seconds per file | 2.0 to 2.1 average |
+| Cost per file | about $0.009 (about 1,600 tokens) |
+| Run-to-run variance | none: the same statuses and citations in all 3 runs |
+
+**What runs:** `uv run tfc` reads five tenant files, extracts four cited values per file, checks
+every citation in Python, applies two plain-Python rules, and writes a table, a run log and the
+dashboard's "Latest real run" data.
+**What broke:** see `docs/LOG.md`. Each break was caught by a gate or by checking a result
+instead of trusting it.
+**Not proven yet:** five clean synthetic files say nothing about scanned PDFs, messy layouts or
+real volume. The next step is a labelled eval set of real (de-identified) files.

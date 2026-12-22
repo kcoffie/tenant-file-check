@@ -8,6 +8,8 @@ Kept as we go, so "what broke" is a record, not a memory.
 | 1 | Rule tests written before the rules existed sat untracked; the pre-commit hook ran them and blocked an unrelated commit | pre-commit hook | Set them aside for that commit; they land with the rules |
 | 2 | A hand mutation (sed with parentheses in the pattern) silently didn't apply, so the "surviving mutant" was fake | reading the result, not trusting it | Re-ran with an exact string replace; both mutants killed. A mutation tool would have caught this |
 | 3 | GitHub Pages' first build was cancelled by the next push | Pages status check | Normal; the next build deployed |
+| 4 | Hand-editing `rules.py` left a stray line and a 3-space indent | pytest collection error, before any commit | Fixed the lines; 42 of 42 pass |
+| 5 | `gh` on this machine resolves to another tool, so opening the PR failed | the command's error | Call the GitHub CLI by its full path |
 
 ## Mutation checks (tests seen failing)
 | Code | Mutation | Tests that went red |

@@ -1,0 +1,298 @@
+{
+ "engagement": {
+  "property": "Maple Court Apartments (fictional)",
+  "scope": "Five synthetic tenant files, latest real-model run",
+  "source": "real run",
+  "model": "claude-opus-5-5",
+  "prompt_version": "41536cff",
+  "generated_at": "2026-12-22T08:17:57-08:00",
+  "income_tolerance": 24.0
+ },
+ "files": [
+  {
+   "id": "T01",
+   "unit": "101",
+   "head_of_household": "Avery Sample",
+   "fields": {
+    "certified_income": {
+     "text": "$34,200.00",
+     "document": "HUD-50059 Owner's Certification of Compliance",
+     "line": 12,
+     "citation_ok": true,
+     "citation_reason": "value found on the cited line",
+     "source_line": "Total annual household income: $34,200.00"
+    },
+    "verified_income": {
+     "text": "$34,200.00",
+     "document": "Verification of Employment",
+     "line": 22,
+     "citation_ok": true,
+     "citation_reason": "value found on the cited line",
+     "source_line": "Gross annual earnings: $34,200.00"
+    },
+    "effective_date": {
+     "text": "01/01/2027",
+     "document": "HUD-50059 Owner's Certification of Compliance",
+     "line": 10,
+     "citation_ok": true,
+     "citation_reason": "value found on the cited line",
+     "source_line": "Effective date: 01/01/2027"
+    },
+    "signature_date": {
+     "text": "12/10/2026",
+     "document": "HUD-50059 Owner's Certification of Compliance",
+     "line": 15,
+     "citation_ok": true,
+     "citation_reason": "value found on the cited line",
+     "source_line": "Date signed: 12/10/2026"
+    }
+   },
+   "rules": [
+    {
+     "rule": "income_matches",
+     "status": "Met",
+     "reason": "Certified $34,200.00 and verified $34,200.00 agree within $24."
+    },
+    {
+     "rule": "signature_on_time",
+     "status": "Met",
+     "reason": "Signed 12/10/2026, on or before the effective date 01/01/2027."
+    }
+   ],
+   "overall": "Met",
+   "input_tokens": 1462,
+   "output_tokens": 172,
+   "seconds": 2.53,
+   "cost_usd": 0.00929,
+   "document_text": "SYNTHETIC TEST DATA - not a real person, property or employer.\nTenant file T01 - Maple Court Apartments (fictional), Unit 101\n\n=== DOCUMENT: HUD-50059 Owner's Certification of Compliance ===\nSection A - Household\nHead of household: Avery Sample\nHousehold members: 2\nSection B - Certification\nType of action: Annual recertification\nEffective date: 01/01/2027\nSection C - Income\nTotal annual household income: $34,200.00\nSection D - Signatures\nHead of household signature: Avery Sample (signed)\nDate signed: 12/10/2026\nOwner/agent signature: Property Manager (signed)\n\n=== DOCUMENT: Verification of Employment ===\nEmployer: Lakeside Grocery (fictional)\nEmployee: Avery Sample\nPosition: Full-time\nGross annual earnings: $34,200.00\nVerified by: Payroll Office\nDate verified: 11/20/2026\n"
+  },
+  {
+   "id": "T02",
+   "unit": "204",
+   "head_of_household": "Blake Example",
+   "fields": {
+    "certified_income": {
+     "text": "$31,200.00",
+     "document": "HUD-50059 Owner's Certification of Compliance",
+     "line": 12,
+     "citation_ok": true,
+     "citation_reason": "value found on the cited line",
+     "source_line": "Total annual household income: $31,200.00"
+    },
+    "verified_income": {
+     "text": "$38,400.00",
+     "document": "Verification of Employment",
+     "line": 22,
+     "citation_ok": true,
+     "citation_reason": "value found on the cited line",
+     "source_line": "Gross annual earnings: $38,400.00"
+    },
+    "effective_date": {
+     "text": "01/01/2027",
+     "document": "HUD-50059 Owner's Certification of Compliance",
+     "line": 10,
+     "citation_ok": true,
+     "citation_reason": "value found on the cited line",
+     "source_line": "Effective date: 01/01/2027"
+    },
+    "signature_date": {
+     "text": "12/08/2026",
+     "document": "HUD-50059 Owner's Certification of Compliance",
+     "line": 15,
+     "citation_ok": true,
+     "citation_reason": "value found on the cited line",
+     "source_line": "Date signed: 12/08/2026"
+    }
+   },
+   "rules": [
+    {
+     "rule": "income_matches",
+     "status": "Not met",
+     "reason": "Certified $31,200.00 vs verified $38,400.00: $7,200.00 apart, over the $24 tolerance."
+    },
+    {
+     "rule": "signature_on_time",
+     "status": "Met",
+     "reason": "Signed 12/08/2026, on or before the effective date 01/01/2027."
+    }
+   ],
+   "overall": "Not met",
+   "input_tokens": 1458,
+   "output_tokens": 172,
+   "seconds": 2.22,
+   "cost_usd": 0.00927,
+   "document_text": "SYNTHETIC TEST DATA - not a real person, property or employer.\nTenant file T02 - Maple Court Apartments (fictional), Unit 204\n\n=== DOCUMENT: HUD-50059 Owner's Certification of Compliance ===\nSection A - Household\nHead of household: Blake Example\nHousehold members: 3\nSection B - Certification\nType of action: Annual recertification\nEffective date: 01/01/2027\nSection C - Income\nTotal annual household income: $31,200.00\nSection D - Signatures\nHead of household signature: Blake Example (signed)\nDate signed: 12/08/2026\nOwner/agent signature: Property Manager (signed)\n\n=== DOCUMENT: Verification of Employment ===\nEmployer: Northgate Clinic (fictional)\nEmployee: Blake Example\nPosition: Full-time\nGross annual earnings: $38,400.00\nVerified by: Payroll Office\nDate verified: 11/18/2026\n"
+  },
+  {
+   "id": "T03",
+   "unit": "305",
+   "head_of_household": "Casey Placeholder",
+   "fields": {
+    "certified_income": {
+     "text": "$27,560.00",
+     "document": "HUD-50059 Owner's Certification of Compliance",
+     "line": 12,
+     "citation_ok": true,
+     "citation_reason": "value found on the cited line",
+     "source_line": "Total annual household income: $27,560.00"
+    },
+    "verified_income": {
+     "text": "$27,580.00",
+     "document": "Verification of Employment",
+     "line": 22,
+     "citation_ok": true,
+     "citation_reason": "value found on the cited line",
+     "source_line": "Gross annual earnings: $27,580.00"
+    },
+    "effective_date": {
+     "text": "02/01/2027",
+     "document": "HUD-50059 Owner's Certification of Compliance",
+     "line": 10,
+     "citation_ok": true,
+     "citation_reason": "value found on the cited line",
+     "source_line": "Effective date: 02/01/2027"
+    },
+    "signature_date": {
+     "text": "01/12/2027",
+     "document": "HUD-50059 Owner's Certification of Compliance",
+     "line": 15,
+     "citation_ok": true,
+     "citation_reason": "value found on the cited line",
+     "source_line": "Date signed: 01/12/2027"
+    }
+   },
+   "rules": [
+    {
+     "rule": "income_matches",
+     "status": "Met",
+     "reason": "Certified $27,560.00 and verified $27,580.00 agree within $24."
+    },
+    {
+     "rule": "signature_on_time",
+     "status": "Met",
+     "reason": "Signed 01/12/2027, on or before the effective date 02/01/2027."
+    }
+   ],
+   "overall": "Met",
+   "input_tokens": 1467,
+   "output_tokens": 172,
+   "seconds": 2.14,
+   "cost_usd": 0.00931,
+   "document_text": "SYNTHETIC TEST DATA - not a real person, property or employer.\nTenant file T03 - Maple Court Apartments (fictional), Unit 305\n\n=== DOCUMENT: HUD-50059 Owner's Certification of Compliance ===\nSection A - Household\nHead of household: Casey Placeholder\nHousehold members: 1\nSection B - Certification\nType of action: Annual recertification\nEffective date: 02/01/2027\nSection C - Income\nTotal annual household income: $27,560.00\nSection D - Signatures\nHead of household signature: Casey Placeholder (signed)\nDate signed: 01/12/2027\nOwner/agent signature: Property Manager (signed)\n\n=== DOCUMENT: Verification of Employment ===\nEmployer: Riverbend Transit (fictional)\nEmployee: Casey Placeholder\nPosition: Full-time\nGross annual earnings: $27,580.00\nVerified by: Payroll Office\nDate verified: 12/30/2026\n"
+  },
+  {
+   "id": "T04",
+   "unit": "112",
+   "head_of_household": "Devon Testcase",
+   "fields": {
+    "certified_income": {
+     "text": "$45,900.00",
+     "document": "HUD-50059 Owner's Certification of Compliance",
+     "line": 12,
+     "citation_ok": true,
+     "citation_reason": "value found on the cited line",
+     "source_line": "Total annual household income: $45,900.00"
+    },
+    "verified_income": {
+     "text": "$45,900.00",
+     "document": "Verification of Employment",
+     "line": 22,
+     "citation_ok": true,
+     "citation_reason": "value found on the cited line",
+     "source_line": "Gross annual earnings: $45,900.00"
+    },
+    "effective_date": {
+     "text": "01/01/2027",
+     "document": "HUD-50059 Owner's Certification of Compliance",
+     "line": 10,
+     "citation_ok": true,
+     "citation_reason": "value found on the cited line",
+     "source_line": "Effective date: 01/01/2027"
+    },
+    "signature_date": {
+     "text": null,
+     "document": null,
+     "line": null,
+     "citation_ok": true,
+     "citation_reason": "no value claimed",
+     "source_line": null
+    }
+   },
+   "rules": [
+    {
+     "rule": "income_matches",
+     "status": "Met",
+     "reason": "Certified $45,900.00 and verified $45,900.00 agree within $24."
+    },
+    {
+     "rule": "signature_on_time",
+     "status": "Not met",
+     "reason": "No signature date on the HUD-50059."
+    }
+   ],
+   "overall": "Not met",
+   "input_tokens": 1458,
+   "output_tokens": 149,
+   "seconds": 1.8,
+   "cost_usd": 0.00881,
+   "document_text": "SYNTHETIC TEST DATA - not a real person, property or employer.\nTenant file T04 - Maple Court Apartments (fictional), Unit 112\n\n=== DOCUMENT: HUD-50059 Owner's Certification of Compliance ===\nSection A - Household\nHead of household: Devon Testcase\nHousehold members: 4\nSection B - Certification\nType of action: Annual recertification\nEffective date: 01/01/2027\nSection C - Income\nTotal annual household income: $45,900.00\nSection D - Signatures\nHead of household signature: Devon Testcase (signed)\nDate signed: \nOwner/agent signature: Property Manager (signed)\n\n=== DOCUMENT: Verification of Employment ===\nEmployer: Hillcrest School District (fictional)\nEmployee: Devon Testcase\nPosition: Full-time\nGross annual earnings: $45,900.00\nVerified by: Payroll Office\nDate verified: 11/25/2026\n"
+  },
+  {
+   "id": "T05",
+   "unit": "410",
+   "head_of_household": "Emery Mockup",
+   "fields": {
+    "certified_income": {
+     "text": "$22,880.00",
+     "document": "HUD-50059 Owner's Certification of Compliance",
+     "line": 12,
+     "citation_ok": true,
+     "citation_reason": "value found on the cited line",
+     "source_line": "Total annual household income: $22,880.00"
+    },
+    "verified_income": {
+     "text": "$22,880.00",
+     "document": "Verification of Employment",
+     "line": 22,
+     "citation_ok": true,
+     "citation_reason": "value found on the cited line",
+     "source_line": "Gross annual earnings: $22,880.00"
+    },
+    "effective_date": {
+     "text": "03/01/2027",
+     "document": "HUD-50059 Owner's Certification of Compliance",
+     "line": 10,
+     "citation_ok": true,
+     "citation_reason": "value found on the cited line",
+     "source_line": "Effective date: 03/01/2027"
+    },
+    "signature_date": {
+     "text": "02/03/2027",
+     "document": "HUD-50059 Owner's Certification of Compliance",
+     "line": 15,
+     "citation_ok": true,
+     "citation_reason": "value found on the cited line",
+     "source_line": "Date signed: 02/03/2027"
+    }
+   },
+   "rules": [
+    {
+     "rule": "income_matches",
+     "status": "Met",
+     "reason": "Certified $22,880.00 and verified $22,880.00 agree within $24."
+    },
+    {
+     "rule": "signature_on_time",
+     "status": "Met",
+     "reason": "Signed 02/03/2027, on or before the effective date 03/01/2027."
+    }
+   ],
+   "overall": "Met",
+   "input_tokens": 1465,
+   "output_tokens": 172,
+   "seconds": 1.89,
+   "cost_usd": 0.0093,
+   "document_text": "SYNTHETIC TEST DATA - not a real person, property or employer.\nTenant file T05 - Maple Court Apartments (fictional), Unit 410\n\n=== DOCUMENT: HUD-50059 Owner's Certification of Compliance ===\nSection A - Household\nHead of household: Emery Mockup\nHousehold members: 2\nSection B - Certification\nType of action: Annual recertification\nEffective date: 03/01/2027\nSection C - Income\nTotal annual household income: $22,880.00\nSection D - Signatures\nHead of household signature: Emery Mockup (signed)\nDate signed: 02/03/2027\nOwner/agent signature: Property Manager (signed)\n\n=== DOCUMENT: Verification of Employment ===\nEmployer: Pine Street Bakery (fictional)\nEmployee: Emery Mockup\nPosition: Full-time\nGross annual earnings: $22,880.00\nVerified by: Payroll Office\nDate verified: 01/15/2027\n"
+  }
+ ]
+}
