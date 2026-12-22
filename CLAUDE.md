@@ -5,6 +5,7 @@ An LLM **extracts** fields with a citation for each one. Plain Python **decides*
 Synthetic data only: no real people, addresses or organizations, ever.
 
 ## How we work
+- Process: `docs/ENGINEERING_PROCESS.md` (requirement, design note for big changes, tests first, code, review, PR).
 - Plan first, then small commits (`type: description`).
 - `src/tfc/rules.py` belongs to the owner. The owner specifies each rule (docstring and tests first), sets the tolerance, and approves every line. Agents propose code there only when asked, and never change it unprompted.
 - Keep every line explainable. No framework where a function will do.
@@ -20,6 +21,7 @@ Synthetic data only: no real people, addresses or organizations, ever.
 ## Definition of done
 - All gates green locally and in CI.
 - Each new test was seen failing first (break the code, watch it go red, restore).
-- Before a PR is merged, the `reviewer` agent (`.claude/agents/reviewer.md`) reviews it in a fresh context. The builder never reviews its own work. Every finding is logged in `docs/REVIEW_LOG.md` and fixed, or answered with a reason.
+- Before the PR is opened, the `reviewer` agent (`.claude/agents/reviewer.md`) reviews the branch in a fresh context and returns must / should / nit. The builder never reviews its own work. No PR opens with a `must` outstanding. Every finding is logged in `docs/REVIEW_LOG.md` and fixed, or answered with a reason.
+- A new data source, model, document type or rule starts with a design note reviewed by the `architect` agent (`.claude/agents/architect.md`) before code.
 - A real-model run recorded: tokens, seconds and cost per file in `runs/`, summary in the README.
 - README says what runs, what broke, and the numbers.
