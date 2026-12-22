@@ -52,9 +52,12 @@ The agents are my engineering team; the gates are how I trust their work.
 | Eval gate | the 5 files must give the labelled results in `data/expected.json` | inside pytest |
 | Tests seen failing first | tests that pass no matter what (bogus tests) | rule tests were written from the spec and ran red before the rules existed |
 | Citation check | hallucinated or misplaced values | at runtime, every value |
-| Fresh-context reviewer (`.claude/agents/reviewer.md`) | what the builder can't see in its own work | before every merge, logged in `docs/REVIEW_LOG.md` |
+| Fresh-context reviewer (`.claude/agents/reviewer.md`) | what the builder can't see in its own work | before every PR is opened, logged in `docs/REVIEW_LOG.md`; CI blocks the merge of a branch with no recorded approval (REQ-011) |
+| Fresh-context architect (`.claude/agents/architect.md`) | design choices that are expensive to undo | before code, for a new data source, model, document type or rule |
 
-One script, [`scripts/gate.sh`](scripts/gate.sh), runs locally and in CI, so "green" means the same thing in both places.
+One script, [`scripts/gate.sh`](scripts/gate.sh), runs locally and in CI, so the gates mean the same thing in both places.
+CI's required `gates` check adds one step of its own: a branch fails until a reviewer approval is recorded for it (REQ-011).
+The full order of work is in [`docs/ENGINEERING_PROCESS.md`](docs/ENGINEERING_PROCESS.md), including the day the process slipped.
 
 ## Why the dashboard came first
 On a real AI project, stakeholders react to a screen, not to a pipeline. The dashboard is what an
