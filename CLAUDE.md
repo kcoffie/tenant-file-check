@@ -12,6 +12,10 @@ Synthetic data only: no real people, addresses or organizations, ever.
 - The model sits behind `Model` in `src/tfc/model.py`. Tests use `FakeModel`; tests never call the real API.
 - A value whose citation doesn't check out is never "Met": it becomes "Needs review".
 
+## Sessions
+Start with `/session-start` (`scripts/session_start.sh`); end with `/session-end`, which rewrites
+`docs/HANDOFF.md` and finishes with `scripts/session_end.sh` exiting 0.
+
 ## Gates (`./scripts/gate.sh`, run by the pre-commit hook and CI)
 1. `ruff check` and `ruff format --check`: lint and style.
 2. `mypy` (strict): types.
