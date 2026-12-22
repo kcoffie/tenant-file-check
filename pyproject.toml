@@ -38,3 +38,5 @@ mypy_path = "src"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "--strict-markers"
+markers = ["req(id): the requirement in docs/REQUIREMENTS.md this test covers"]
