@@ -90,7 +90,7 @@ nit: 3
 
 | Verdict | Findings | Action |
 |---|---|---|
-| **approve** (must 0, should 1, nit 0) | Should: "the prototype and the product can't drift apart" claimed more than REQ-009 delivers: the test checks shape, not values (the sample's $50 tolerance vs the product's $24), and statuses are plain strings, so a typo would pass. | Reworded to "can't drift apart in *shape*; values are still decisions to align". Typing the statuses is step 4 in `HANDOFF.md`. |
+| **approve** (must 0, should 1, nit 0) | Should: "the prototype and the product can't drift apart" claimed more than REQ-009 delivers: the test checks shape, not values (the sample's $50 tolerance vs the product's $24), and statuses are plain strings, so a typo would pass. | Reworded to "can't drift apart in *shape*; values are still decisions to align". Typing the statuses is a next-session step in `HANDOFF.md`. |
 
 ```
 REVIEW-SUMMARY
