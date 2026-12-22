@@ -96,3 +96,13 @@ def test_reviews_table_accounts_for_every_reviewer_row() -> None:
     findings = sum(int(r[3]) + int(r[4]) for r in reviews)
     reviewer_rows = sum(first_word(r[CAUGHT]) == "reviewer" for r in section("Defects"))
     assert findings == reviewer_rows
+
+
+@pytest.mark.req("REQ-012")
+def test_prose_numbers_match_the_rows() -> None:
+    rows = section("Defects")
+    should = Counter(first_word(r[SHOULD]) for r in rows)
+    readme = " ".join((ROOT / "README.md").read_text().split())
+    for text in (" ".join(LEDGER.split()), readme):
+        assert f"About half the findings ({should['build']} of {len(rows)})" in text
+        assert f"Tests missed {should['test']} they" in text

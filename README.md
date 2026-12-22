@@ -65,21 +65,21 @@ Full rows in [`docs/LEDGER.md`](docs/LEDGER.md); a test keeps this table in step
 
 | Gate | Caught | Should have caught |
 |---|---|---|
-| reviewer | 31 | 0 |
+| reviewer | 36 | 0 |
 | owner | 1 | 0 |
 | hook | 2 | 0 |
-| build | 1 | 18 |
-| test | 1 | 13 |
+| build | 1 | 20 |
+| test | 1 | 16 |
 | mutation | 2 | 1 |
 | architect | 0 | 2 |
 | CI | 0 | 1 |
 | runtime | 0 | 0 |
 | **Escaped to main** | **9** | |
 
-**Headline:** the reviewer caught 31 of 38; 13 of 38 should have been caught by a test; 9 reached main.
+**Headline:** the reviewer caught 36 of 43; 16 of 43 should have been caught by a test; 9 reached main.
 
-About half the findings (18 of 38) should never have been written: mostly docs and claims that
-said more than the code did, which the building agent should have checked. Tests missed 13 they
+About half the findings (20 of 43) should never have been written: mostly docs and claims that
+said more than the code did, which the building agent should have checked. Tests missed 16 they
 should have caught, and the code bugs that mattered were all test gaps: the tests were written for
 a model that behaves, not one that cites the wrong field. Every escape to main predates running the
 review before the PR (REQ-011) except one: the branch-name gap, documented and still open.

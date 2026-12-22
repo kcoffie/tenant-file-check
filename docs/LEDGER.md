@@ -20,21 +20,21 @@ the right one.
 ## Scorecard
 | Gate | Caught | Should have caught |
 |---|---|---|
-| reviewer | 31 | 0 |
+| reviewer | 36 | 0 |
 | owner | 1 | 0 |
 | hook | 2 | 0 |
-| build | 1 | 18 |
-| test | 1 | 13 |
+| build | 1 | 20 |
+| test | 1 | 16 |
 | mutation | 2 | 1 |
 | architect | 0 | 2 |
 | CI | 0 | 1 |
 | runtime | 0 | 0 |
 | **Escaped to main** | **9** | |
 
-**Headline:** the reviewer caught 31 of 38; 13 of 38 should have been caught by a test; 9 reached main.
+**Headline:** the reviewer caught 36 of 43; 16 of 43 should have been caught by a test; 9 reached main.
 
-**What it says (12-22):** About half the findings (18 of 38) should never have been written: mostly docs and claims that
-said more than the code did, which the building agent should have checked. Tests missed 13 they
+**What it says (12-22):** About half the findings (20 of 43) should never have been written: mostly docs and claims that
+said more than the code did, which the building agent should have checked. Tests missed 16 they
 should have caught, and the code bugs that mattered were all test gaps: the tests were written for
 a model that behaves, not one that cites the wrong field. Every escape to main predates running the
 review before the PR (REQ-011) except one: the branch-name gap, documented and still open.
@@ -69,17 +69,22 @@ review before the PR (REQ-011) except one: the branch-name gap, documented and s
 | 12-22 | #13 | #13 | A reused branch name inherits an old approval; the known-gaps text didn't say so | reviewer | build | before PR |
 | 12-22 | #13 | #13 | Review gate mutant: ignoring the verdict survived | mutation | test | before commit |
 | 12-22 | #13 | #13 | A comment line over 100 characters | hook | — | before commit |
-| 12-22 | this branch | this branch | The first ledger left out 9 logged findings and mixed counting units | reviewer | build | before PR |
-| 12-22 | this branch | this branch | The first ledger double-counted the late review and hid #12's unreviewed merge | reviewer | build | before PR |
-| 12-22 | this branch | this branch | The ledger test let "open for" typos, prose numbers and README numbers drift | reviewer (mutation) | test | before PR |
-| 12-22 | this branch | this branch | An unescaped `\|\|` split a table cell as GitHub renders it | reviewer | build | before PR |
-| 12-22 | this branch | this branch | "Ref" meant the PR that introduced a defect in some rows and the fix in others | reviewer | build | before PR |
-| 12-22 | this branch | this branch | Three rows had no record anywhere in the repo | reviewer | build | before PR |
-| 12-22 | this branch | this branch | The ledger test checked only the scorecard rows present: a deleted gate row or Escaped row passed | reviewer (mutation) | test | before PR |
-| 12-22 | this branch | this branch | "Every escape predates REQ-011 except two" was wrong: only one is after it | reviewer | build | before PR |
-| 12-22 | this branch | this branch | Two ledger rows rested on inference, not on the logs | reviewer | build | before PR |
-| 12-22 | this branch | this branch | The Reviews table was not tied to the reviewer rows (a wrong must count passed) | reviewer (mutation) | test | before PR |
+| 12-22 | #14 | #14 | The first ledger left out 9 logged findings and mixed counting units | reviewer | build | before PR |
+| 12-22 | #14 | #14 | The first ledger double-counted the late review and hid #12's unreviewed merge | reviewer | build | before PR |
+| 12-22 | #14 | #14 | The ledger test let "open for" typos, prose numbers and README numbers drift | reviewer (mutation) | test | before PR |
+| 12-22 | #14 | #14 | An unescaped `\|\|` split a table cell as GitHub renders it | reviewer | build | before PR |
+| 12-22 | #14 | #14 | "Ref" meant the PR that introduced a defect in some rows and the fix in others | reviewer | build | before PR |
+| 12-22 | #14 | #14 | Three rows had no record anywhere in the repo | reviewer | build | before PR |
+| 12-22 | #14 | #14 | The ledger test checked only the scorecard rows present: a deleted gate row or Escaped row passed | reviewer (mutation) | test | before PR |
+| 12-22 | #14 | #14 | "Every escape predates REQ-011 except two" was wrong: only one is after it | reviewer | build | before PR |
+| 12-22 | #14 | #14 | Two ledger rows rested on inference, not on the logs | reviewer | build | before PR |
+| 12-22 | #14 | #14 | The Reviews table was not tied to the reviewer rows (a wrong must count passed) | reviewer (mutation) | test | before PR |
 | 12-22 | #8 branch | #8 branch | Session-check mutant "always exit 0" survived: the same gap Review 3 found in the review gate, repeated | mutation | test (a recorded lesson, not applied) | before commit |
+| 12-22 | #8 branch | #8 branch | Nothing tested that `session_end.sh` acts on the handoff check's result | reviewer (mutation) | test | before PR |
+| 12-22 | #8 branch | #8 branch | Pacific time and the `next` output were untested; the exit-code test could flake at midnight | reviewer (mutation) | test | before PR |
+| 12-22 | #14 | #8 branch | The scorecard's prose numbers were typed by hand and untested | reviewer (mutation) | test | before PR |
+| 12-22 | #8 branch | #8 branch | `git pull` and `gh` failures didn't reach the scripts' exit code; `gh` path hard-coded | reviewer | build | before PR |
+| 12-22 | #8 branch | #8 branch | The new ledger row had no `LOG.md` entry; merged rows still said "this branch" | reviewer | build | before PR |
 
 ## Reviews
 | Date | Ref | Verdict | Must | Should | Nit |
@@ -90,3 +95,4 @@ review before the PR (REQ-011) except one: the branch-name gap, documented and s
 | 12-22 | Review 4: docs/process-review-before-pr | approve | 0 | 3 | 2 |
 | 12-22 | Review 5: docs/gate-ledger | changes-requested | 1 | 5 | 3 |
 | 12-22 | Review 6: docs/gate-ledger | approve | 0 | 4 | 3 |
+| 12-22 | Review 7: feat/8-session-routine | approve | 0 | 5 | 3 |

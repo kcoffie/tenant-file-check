@@ -3,7 +3,7 @@
 Last updated: 2026-12-22 (end of the first session)
 
 ## State
-- main has PRs #9 to #14 merged; this routine is on `feat/8-session-routine`.
+- main at 5617313 (PRs #9 to #14 merged); this routine is on `feat/8-session-routine`, 88 tests.
 - Tests: all gates green (ruff, mypy strict, pytest with the eval gate); every test is tied to a
   requirement in `docs/REQUIREMENTS.md`.
 - **What runs:** `uv run tfc` on five synthetic tenant files with `claude-opus-5-5`: cited

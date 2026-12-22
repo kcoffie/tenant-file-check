@@ -70,3 +70,18 @@ must: 0
 should: 4
 nit: 3
 ```
+
+## Review 7: branch `feat/8-session-routine`, 12-22, before its PR was opened
+
+| Verdict | Findings | Action |
+|---|---|---|
+| **approve** (must 0, should 5, nit 3) | Shoulds: nothing tested that `session_end.sh` acts on the check's result; Pacific time and `next` untested, and the exit-code test could flake at midnight; the scorecard's prose numbers were hand-typed and untested; `git pull` and `gh` failures didn't reach the exit code and `gh` was hard-coded; the new ledger row had no `LOG.md` entry and merged rows said "this branch". Nits: a fixed `/tmp` log, a missing "none" and a misleading "no upstream" message, the handoff lacked main's commit and the test count. | Fixed all five shoulds and all three nits after approval; each surviving mutant the reviewer listed is now killed. |
+
+```
+REVIEW-SUMMARY
+ref: feat/8-session-routine
+verdict: approve
+must: 0
+should: 5
+nit: 3
+```

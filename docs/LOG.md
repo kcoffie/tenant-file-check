@@ -14,6 +14,7 @@ which should have, is scored in [`LEDGER.md`](LEDGER.md).
 | 6 | **The reviewer ran after PRs #10 and #11 were merged, not before they were opened.** Two citation bugs reached main; the first turned both planted defects into "Met" (see `REVIEW_LOG.md`) | the owner, who asked why the review came after the merge; the reviewer found the bugs, late | Fixed in #12. The rule now says *before the PR is opened*, and CI enforces it: a branch fails until `REVIEW_LOG.md` records an approving review with no must (REQ-011) |
 | 7 | Review-gate mutant "ignore the verdict" survived the first tests (#13) | hand mutation | Added a test: changes-requested with must 0 still fails |
 | 8 | A comment line over 100 characters (#13) | pre-commit hook (ruff) | Shortened it |
+| 9 | Session-check mutant "always exit 0" survived (#8): the same gap as #7, a recorded lesson not applied | hand mutation | Added an exit-code test |
 
 ## Mutation checks (tests seen failing)
 | Code | Mutation | Tests that went red |

@@ -1,8 +1,9 @@
 """REQ-013: the session-end check refuses a stale or empty handoff."""
 
+import os
 import subprocess
 import sys
-from datetime import date
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 import pytest
@@ -69,10 +70,34 @@ def test_next_steps_stops_at_the_next_heading() -> None:
 
 
 @pytest.mark.req("REQ-013")
-@pytest.mark.parametrize(("stamp", "code"), [("today", 0), ("2000-01-01", 1)])
-def test_check_command_exit_code(tmp_path: Path, stamp: str, code: int) -> None:
-    day = today().isoformat() if stamp == "today" else stamp
+@pytest.mark.parametrize(("on", "code"), [("2026-12-22", 0), ("2026-12-23", 1)])
+def test_check_command_exit_code(tmp_path: Path, on: str, code: int) -> None:
     handoff = tmp_path / "HANDOFF.md"
-    handoff.write_text(GOOD.replace("2026-12-22", day))
+    handoff.write_text(GOOD)
     cmd = [sys.executable, "-m", "tfc.session", "check", str(handoff)]
-    assert subprocess.run(cmd, capture_output=True).returncode == code
+    env = os.environ | {"TFC_TODAY": on}
+    assert subprocess.run(cmd, capture_output=True, env=env).returncode == code
+
+
+@pytest.mark.req("REQ-013")
+def test_today_is_the_pacific_date(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("TFC_TODAY", raising=False)
+    # 07:00 UTC on 12-22 is still 23:00 on 12-21 in Pacific time.
+    assert today(datetime(2026, 12, 22, 7, 0, tzinfo=UTC)) == date(2026, 12, 21)
+    assert today(datetime(2026, 12, 22, 9, 0, tzinfo=UTC)) == date(2026, 12, 22)
+
+
+@pytest.mark.req("REQ-013")
+def test_next_command_prints_the_steps(tmp_path: Path) -> None:
+    handoff = tmp_path / "HANDOFF.md"
+    handoff.write_text(GOOD)
+    cmd = [sys.executable, "-m", "tfc.session", "next", str(handoff)]
+    out = subprocess.run(cmd, capture_output=True, text=True).stdout
+    assert "1. Do the thing." in out and "Session record" not in out
+
+
+@pytest.mark.req("REQ-013")
+def test_end_script_fails_when_the_handoff_check_fails() -> None:
+    script = (Path(__file__).resolve().parents[1] / "scripts/session_end.sh").read_text()
+    assert 'uv run python -m tfc.session check && echo "current" || fails=1' in script
+    assert script.rstrip().endswith("exit $fails")

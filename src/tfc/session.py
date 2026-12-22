@@ -1,5 +1,6 @@
 """Session routine checks (REQ-013). Pure functions; the shell scripts call `main`."""
 
+import os
 import re
 import sys
 from datetime import date, datetime
@@ -11,8 +12,11 @@ UPDATED = re.compile(r"^Last updated: (\d{4}-\d{2}-\d{2})", re.MULTILINE)
 NEXT = "## Next session"
 
 
-def today() -> date:
-    return datetime.now(ZoneInfo("America/Los_Angeles")).date()
+def today(now: datetime | None = None) -> date:
+    """Today in Pacific time (the business day). TFC_TODAY overrides it, for tests."""
+    if override := os.environ.get("TFC_TODAY"):
+        return date.fromisoformat(override)
+    return (now or datetime.now(ZoneInfo("UTC"))).astimezone(ZoneInfo("America/Los_Angeles")).date()
 
 
 def handoff_problems(text: str, on: date) -> list[str]:
