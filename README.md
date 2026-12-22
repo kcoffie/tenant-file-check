@@ -22,6 +22,35 @@ Synthetic data only. This is a prototype, not a product.
 4. **Measured, not demoed.** Tokens, seconds and cost per file are logged; planted defects are
    an eval set with known answers.
 
+## How I start a project
+1. **Get the problem from the product owner.**
+2. **Understand it well beyond the requirements:** what am I building, for whom, and why? What does
+   the user do today, what does a mistake cost them, and what would they have to defend afterwards?
+   For an auditor the need isn't "extract income"; it's "show me evidence I can put in a workpaper".
+   That is why every value here carries a citation, and why Python checks it instead of trusting
+   the model.
+3. **Prototype what the stakeholders will get, before building how.** With AI help a clickable
+   dashboard on fake data takes hours, not weeks. We look at it together, it gets us on the same
+   page, and it gives us **a shared language that isn't English**: three statuses and a highlighted
+   source line replace pages of requirements.
+
+Every element of the [dashboard](https://kcoffie.github.io/tenant-file-check/) is a question for
+the stakeholders, put so they can answer it:
+
+| On screen | The question it puts to stakeholders |
+|---|---|
+| **Met / Not met / Needs review** | Are these the outcomes you need? What does an auditor do with "Needs review"? |
+| **"$4,800 apart, over the tolerance"** | What tolerance does your policy allow? (The sample uses $50, the real run $24: a decision, not a detail.) |
+| **The highlighted source line** | Is a document and line enough evidence for your workpapers? |
+| **Override, with a required note** | Who may override the system, and what must they record? |
+| **Seconds and cost per file** | Does this fit the engagement's budget and timeline? |
+| **Results by rule** | Which rule fails most, and is that a client problem or a rule problem? |
+
+Then the real pipeline is built to produce **the same data the prototype shows**: one results
+format, enforced by a test (REQ-009), so the prototype and the product can't drift apart.
+In this exercise step 2 was short, because the brief arrived written and there was no product owner
+to interview; on a real project this screen is what I'd bring to those conversations.
+
 ## How it flows
 ```
 tenant file (.txt)  ->  LLM extraction  ->  citation check  ->  rules (plain Python)  ->  table + results.json
@@ -83,14 +112,6 @@ said more than the code did, which the building agent should have checked. Tests
 should have caught, and the code bugs that mattered were all test gaps: the tests were written for
 a model that behaves, not one that cites the wrong field. Every escape to main predates running the
 review before the PR (REQ-011) except one: the branch-name gap, documented and still open.
-
-## Why the dashboard came first
-On a real AI project, stakeholders react to a screen, not to a pipeline. The dashboard is what an
-auditor would open on an engagement: the overview (how many files, how many exceptions), what needs
-their attention first, and a click into any file to see each value, its cited source line
-highlighted in the document, the rule results, and an accept/override decision. It runs on a fake
-24-file engagement today; the real pipeline writes the **same JSON shape**, so the prototype and the
-product share one data contract from day one.
 
 ## What I'd do differently in production
 - **Data stays in the firm's cloud.** Real tenant files hold income and identity data; the model
