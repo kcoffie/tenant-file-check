@@ -10,7 +10,7 @@ Kept as we go, so "what broke" is a record, not a memory.
 | 3 | GitHub Pages' first build was cancelled by the next push | Pages status check | Normal; the next build deployed |
 | 4 | Hand-editing `rules.py` left a stray line and a 3-space indent | pytest collection error, before any commit | Fixed the lines; 42 of 42 pass |
 | 5 | `gh` on this machine resolves to another tool, so opening the PR failed | the command's error | Call the GitHub CLI by its full path |
-| 6 | **The reviewer ran after PRs #10 and #11 were merged, not before they were opened.** Two citation bugs (see `REVIEW_LOG.md`) that turned both planted defects into "Met" reached main | the reviewer, late | Fixed in #12; the rule now says *before the PR is opened*, and this branch was reviewed before its PR |
+| 6 | **The reviewer ran after PRs #10 and #11 were merged, not before they were opened.** Two citation bugs reached main; the first turned both planted defects into "Met" (see `REVIEW_LOG.md`) | the reviewer, late | Fixed in #12. The rule now says *before the PR is opened*, and CI enforces it: a branch fails until `REVIEW_LOG.md` records an approving review with no must (REQ-011) |
 
 ## Mutation checks (tests seen failing)
 | Code | Mutation | Tests that went red |

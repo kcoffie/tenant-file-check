@@ -13,3 +13,8 @@ jobs:
       - run: uv python install 3.12
       - run: uv sync
       - run: ./scripts/gate.sh
+      - name: review recorded (REQ-011)
+        if: github.ref_name != 'main'
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: uv run python -m tfc.review_gate "$BRANCH"

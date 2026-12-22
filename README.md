@@ -52,8 +52,8 @@ The agents are my engineering team; the gates are how I trust their work.
 | Eval gate | the 5 files must give the labelled results in `data/expected.json` | inside pytest |
 | Tests seen failing first | tests that pass no matter what (bogus tests) | rule tests were written from the spec and ran red before the rules existed |
 | Citation check | hallucinated or misplaced values | at runtime, every value |
-| Fresh-context reviewer (`.claude/agents/reviewer.md`) | what the builder can't see in its own work | before every PR is opened, logged in `docs/REVIEW_LOG.md` |
-| Fresh-context architect (`.claude/agents/architect.md`) | design choices that are expensive to undo | before code, for a new data source, model or rule |
+| Fresh-context reviewer (`.claude/agents/reviewer.md`) | what the builder can't see in its own work | before every PR is opened, logged in `docs/REVIEW_LOG.md`; CI fails a branch with no approving review (REQ-011) |
+| Fresh-context architect (`.claude/agents/architect.md`) | design choices that are expensive to undo | before code, for a new data source, model, document type or rule |
 
 One script, [`scripts/gate.sh`](scripts/gate.sh), runs locally and in CI, so "green" means the same thing in both places.
 The full order of work is in [`docs/ENGINEERING_PROCESS.md`](docs/ENGINEERING_PROCESS.md), including the day the process slipped.
