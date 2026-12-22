@@ -4,7 +4,7 @@
 files, extracts the fields an auditor checks **with a citation for every value**, Python verifies
 each citation, and plain Python rules (no model) decide compliance.
 
-Built in one two-hour session to show *how* I run AI-first work: prototype the UI with
+Built in one morning to show *how* I run AI-first work: prototype the UI with
 stakeholders, keep the model's job small, and put gates around everything.
 Synthetic data only. This is a prototype, not a product.
 
