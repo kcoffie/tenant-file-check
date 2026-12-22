@@ -38,7 +38,7 @@ End with this block exactly (`verdict` is `changes-requested` when there is any 
 
 ```
 REVIEW-SUMMARY
-ref: <branch or PR>
+ref: <branch name, exactly>
 verdict: approve | changes-requested
 must: 0
 should: 0

@@ -56,7 +56,7 @@ The agents are my engineering team; the gates are how I trust their work.
 | Fresh-context architect (`.claude/agents/architect.md`) | design choices that are expensive to undo | before code, for a new data source, model, document type or rule |
 
 One script, [`scripts/gate.sh`](scripts/gate.sh), runs locally and in CI, so the gates mean the same thing in both places.
-CI adds one check of its own: a branch fails until a reviewer approval is recorded for it (REQ-011).
+CI's required `gates` check adds one step of its own: a branch fails until a reviewer approval is recorded for it (REQ-011).
 The full order of work is in [`docs/ENGINEERING_PROCESS.md`](docs/ENGINEERING_PROCESS.md), including the day the process slipped.
 
 ## Why the dashboard came first

@@ -12,7 +12,7 @@ owner's merge.
 **Known gaps, stated rather than hidden:** the owner can override CI as repo admin; the review
 summary is pasted by the builder, so CI proves a review is *recorded*, not who ran it; and an
 approval is tied to the branch name, not the commit, so code pushed after approval isn't
-re-checked by CI. The fix for the last one is a `commit:` line in the summary that CI compares
+re-checked by CI, and a new branch reusing an old approved name inherits that approval. The fix for the last one is a `commit:` line in the summary that CI compares
 with the diff.
 
 ## The order of work

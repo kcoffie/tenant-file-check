@@ -83,7 +83,11 @@ def test_command_exit_code_follows_the_check(tmp_path: Path, branch: str, code: 
 def test_ci_skips_the_check_only_for_pushes_to_main() -> None:
     workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/ci.yml").read_text()
     assert "if: github.event_name != 'push' || github.ref_name != 'main'" in workflow
-    assert 'run: uv run python -m tfc.review_gate "$BRANCH"' in workflow
+    step = workflow[workflow.index("- name: review recorded") :]
+    assert "BRANCH: ${{ github.head_ref || github.ref_name }}" in step
+    assert step.rstrip().endswith('run: uv run python -m tfc.review_gate "$BRANCH"')
+    assert "continue-on-error" not in workflow
+    assert "|| true" not in workflow
 
 
 @pytest.mark.req("REQ-011")
