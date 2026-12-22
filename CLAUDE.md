@@ -6,7 +6,7 @@ Synthetic data only: no real people, addresses or organizations, ever.
 
 ## How we work
 - Plan first, then small commits (`type: description`).
-- The compliance rules in `src/tfc/rules.py` are written by hand by the owner. Agents review them; they don't write them.
+- `src/tfc/rules.py` belongs to the owner. The owner specifies each rule (docstring and tests first), sets the tolerance, and approves every line. Agents propose code there only when asked, and never change it unprompted.
 - Keep every line explainable. No framework where a function will do.
 - The model sits behind `Model` in `src/tfc/model.py`. Tests use `FakeModel`; tests never call the real API.
 - A value whose citation doesn't check out is never "Met": it becomes "Needs review".

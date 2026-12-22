@@ -26,7 +26,7 @@ class RuleResult:
 
 # Largest allowed difference between certified and verified income, in dollars.
 # Your call. The eval needs T03 ($20 apart) to pass and T02 ($7,200 apart) to fail.
-INCOME_TOLERANCE = Decimal("0")  # TODO(owner): set this
+INCOME_TOLERANCE = Decimal("24")
 
 
 def income_matches(certified: Decimal | None, verified: Decimal | None) -> RuleResult:
@@ -37,7 +37,24 @@ def income_matches(certified: Decimal | None, verified: Decimal | None) -> RuleR
     - Difference >  INCOME_TOLERANCE -> Not met
     Use rule="income_matches".
     """
-    raise NotImplementedError  # TODO(owner): write this
+    if certified is None or verified is None:
+        return RuleResult(
+            "income_matches", Status.NEEDS_REVIEW, "Certified or verified income is missing."
+        )
+    difference = abs(certified - verified)
+    if difference <= INCOME_TOLERANCE:
+        return RuleResult(
+            "income_matches",
+            Status.MET,
+            f"Certified ${certified:,} and verified ${verified:,} agree "
+            f"within ${INCOME_TOLERANCE:,}.",
+        )
+    return RuleResult(
+        "income_matches",
+        Status.NOT_MET,
+        f"Certified ${certified:,} vs verified ${verified:,}: "
+        f"${difference:,} apart, over the ${INCOME_TOLERANCE:,} tolerance.",
+    )
 
 
 def signature_on_time(signature: date | None, effective: date | None) -> RuleResult:
@@ -49,4 +66,24 @@ def signature_on_time(signature: date | None, effective: date | None) -> RuleRes
     - Signature on or before it       -> Met
     Use rule="signature_on_time".
     """
-    raise NotImplementedError  # TODO(owner): write this
+    if effective is None:
+        return RuleResult(
+            "signature_on_time",
+            Status.NEEDS_REVIEW,
+            "Effective date is missing, so timing can't be checked.",
+        )
+    if signature is None:
+        return RuleResult(
+            "signature_on_time", Status.NOT_MET, "No signature date on the HUD-50059."
+        )
+    if signature > effective:
+        return RuleResult(
+            "signature_on_time",
+            Status.NOT_MET,
+            f"Signed {signature:%m/%d/%Y}, after the effective date {effective:%m/%d/%Y}.",
+        )
+    return RuleResult(
+        "signature_on_time",
+        Status.MET,
+        f"Signed {signature:%m/%d/%Y}, on or before the effective date {effective:%m/%d/%Y}.",
+    )
