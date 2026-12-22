@@ -1,0 +1,86 @@
+# tenant-file-check
+
+**A thin, working slice of an AI feature for auditors:** an LLM reads affordable-housing tenant
+files, extracts the fields an auditor checks **with a citation for every value**, Python verifies
+each citation, and plain, hand-written rules decide compliance.
+
+Built in one two-hour session to show *how* I run AI-first work: prototype the UI with
+stakeholders, keep the model's job small, and put gates around everything.
+Synthetic data only. This is a prototype, not a product.
+
+**Dashboard prototype:** [`docs/index.html`](docs/index.html) (GitHub Pages link once published)
+
+---
+
+## The idea in four lines
+1. **The model extracts; Python decides.** The LLM copies values verbatim and names the document
+   and line. It never makes the compliance call.
+2. **Every value is cited and checked.** If the value isn't on the cited line, it can't be "Met";
+   it becomes **Needs review**.
+3. **The auditor stays the decision-maker.** Each file is Met, Not met or Needs review, with the
+   reason and the source line, and the auditor accepts or overrides with a note.
+4. **Measured, not demoed.** Tokens, seconds and cost per file are logged; planted defects are
+   an eval set with known answers.
+
+## How it flows
+```
+tenant file (.txt)  ->  LLM extraction  ->  citation check  ->  rules (plain Python)  ->  table + results.json
+  HUD-50059 +            value + doc +       value must be       income matches,           Met / Not met /
+  income verification    line per field      on cited line       signature on time         Needs review
+```
+
+## What's here
+| Piece | Where | Status |
+|---|---|---|
+| 5 synthetic tenant files, 2 with planted defects | `data/tenants/`, labels in `data/expected.json` | done |
+| Schema: value + document + line per field | `src/tfc/schema.py` | done |
+| Compliance rules, **hand-written by me** | `src/tfc/rules.py` | in progress |
+| Model behind one interface (real Claude + fake for tests) | `src/tfc/model.py` | in progress |
+| Citation check | `src/tfc/citations.py` | in progress |
+| CLI: table per file, tokens and seconds, run log | `src/tfc/cli.py` | in progress |
+| Stakeholder dashboard (sample data, same JSON contract) | `docs/index.html` | done (sample data) |
+| Review log | `docs/REVIEW_LOG.md` | after the reviewer pass |
+
+## The gates (the engineering process)
+The agents are my engineering team; the gates are how I trust their work.
+
+| Gate | What it catches | Where |
+|---|---|---|
+| `ruff check` + `ruff format --check` | lint, dead code, style drift | pre-commit hook + CI |
+| `mypy --strict` | wrong types, unhandled `None` | pre-commit hook + CI |
+| `pytest` with a **fake model** | rule and citation bugs, no API calls, no cost | pre-commit hook + CI |
+| Eval gate | the 5 files must give the labelled results in `data/expected.json` | inside pytest |
+| Tests seen failing first | tests that pass no matter what (bogus tests) | rule tests were written from the spec and ran red before the rules existed |
+| Citation check | hallucinated or misplaced values | at runtime, every value |
+| Fresh-context reviewer | what the builder can't see in its own work | before "done", logged in `docs/REVIEW_LOG.md` |
+
+One script, [`scripts/gate.sh`](scripts/gate.sh), runs locally and in CI, so "green" means the same thing in both places.
+
+## Why the dashboard came first
+On a real AI project, stakeholders react to a screen, not to a pipeline. The dashboard is what an
+auditor would open on an engagement: the overview (how many files, how many exceptions), what needs
+their attention first, and a click into any file to see each value, its cited source line
+highlighted in the document, the rule results, and an accept/override decision. It runs on a fake
+24-file engagement today; the real pipeline writes the **same JSON shape**, so the prototype and the
+product share one data contract from day one.
+
+## What I'd do differently in production
+- **Data stays in the firm's cloud.** Real tenant files hold income and identity data; the model
+  would run inside the firm's own cloud tenancy with managed identity, not a public API key. That's
+  why the model sits behind one small interface.
+- **Reproducible evidence.** Pin the model version, version the prompt, store the raw response
+  with each result, keep an audit log of auditor decisions.
+- **A real eval set.** Five files prove the loop; production needs hundreds of labelled files,
+  scored on every prompt or model change.
+
+## Run it
+```bash
+uv sync                      # Python 3.12, deps
+./scripts/gate.sh            # all gates
+cp .env.example .env         # add ANTHROPIC_API_KEY (git-ignored)
+uv run tfc                   # (in progress) check data/tenants/, print the table, write docs/results.json
+cd docs && python3 -m http.server   # dashboard at http://localhost:8000
+```
+
+## Results
+*Filled in after the real run: what runs, what broke, and the numbers.*

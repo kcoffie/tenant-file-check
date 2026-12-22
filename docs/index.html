@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tenant file review (prototype)</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f6f6f4; --surface: #ffffff; --line: #e3e3df;
+    --text: #191919; --text-2: #666666; --accent: #257de0;
+    --good: #0aac23; --warn: #fbb315; --crit: #dc3c3d;
+    --good-bg: #e7f6ea; --warn-bg: #fdf3dc; --crit-bg: #fbe6e6;
+    --mark: #fff1a8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #111111; --surface: #191919; --line: #2c2c2c;
+      --text: #efefef; --text-2: #9c9c9c; --accent: #338ced;
+      --good-bg: #13301a; --warn-bg: #3a2f12; --crit-bg: #3b1a1a; --mark: #5a4d10;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+         background: var(--bg); color: var(--text); }
+  header { padding: 20px 28px 12px; display: flex; flex-wrap: wrap; gap: 12px 24px;
+           align-items: baseline; justify-content: space-between; }
+  h1 { font-size: 20px; margin: 0; }
+  .sub { color: var(--text-2); }
+  .badge { font-size: 12px; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--line);
+           color: var(--text-2); background: var(--surface); }
+  .source { display: flex; gap: 6px; align-items: center; }
+  .source button { font: inherit; padding: 4px 10px; border-radius: 6px; cursor: pointer;
+                   border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+  .source button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  main { padding: 0 28px 40px; display: grid; gap: 16px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .tile .k { color: var(--text-2); font-size: 12px; }
+  .tile .v { font-size: 26px; font-weight: 650; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .tile .n { color: var(--text-2); font-size: 12px; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .panel h2 { font-size: 14px; margin: 0 0 10px; }
+  .rulebars { display: grid; gap: 10px; }
+  .rb-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+  .bar { display: flex; height: 14px; gap: 2px; }
+  .bar span { display: block; height: 100%; }
+  .bar span:first-child { border-radius: 4px 0 0 4px; }
+  .bar span:last-child { border-radius: 0 4px 4px 0; }
+  .bar span:only-child { border-radius: 4px; }
+  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--text-2); margin-top: 8px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+  .chip { font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 99px; cursor: pointer;
+          border: 1px solid var(--line); background: transparent; color: var(--text); }
+  .chip[aria-pressed="true"] { background: var(--text); color: var(--surface); border-color: var(--text); }
+  input[type=search] { font: inherit; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--line);
+                       background: var(--surface); color: var(--text); min-width: 220px; margin-left: auto; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; color: var(--text-2); font-weight: 600; cursor: pointer; white-space: nowrap; }
+  td.num, th.num { text-align: right; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover, tbody tr:focus { background: color-mix(in srgb, var(--accent) 8%, transparent); outline: none; }
+  .status { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600;
+            padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+  .status.met { background: var(--good-bg); }   .status.met i { color: var(--good); }
+  .status.not { background: var(--crit-bg); }   .status.not i { color: var(--crit); }
+  .status.rev { background: var(--warn-bg); }   .status.rev i { color: #b07a00; }
+  .status i { font-style: normal; }
+  .why { color: var(--text-2); font-size: 13px; max-width: 420px; }
+  .drawer { position: fixed; inset: 0 0 0 auto; width: min(620px, 100%); background: var(--surface);
+            border-left: 1px solid var(--line); box-shadow: -8px 0 24px rgba(0,0,0,.12); padding: 18px 20px 30px;
+            overflow: auto; transform: translateX(105%); transition: transform .18s ease; }
+  .drawer.open { transform: none; }
+  .drawer h3 { margin: 0; font-size: 18px; }
+  .drawer h4 { margin: 18px 0 6px; font-size: 13px; color: var(--text-2); text-transform: uppercase; letter-spacing: .04em; }
+  .close { float: right; font: inherit; border: 1px solid var(--line); background: transparent; color: var(--text);
+           border-radius: 6px; padding: 2px 10px; cursor: pointer; }
+  .fieldrow { display: grid; grid-template-columns: 150px 1fr; gap: 4px 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .fieldrow .name { color: var(--text-2); font-size: 13px; }
+  .cite { font-size: 12px; color: var(--text-2); }
+  .ok { color: var(--good); } .bad { color: var(--crit); }
+  pre.doc { font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--bg);
+            border: 1px solid var(--line); border-radius: 8px; padding: 8px 0; overflow: auto; margin: 0; }
+  pre.doc span { display: block; padding: 0 10px; }
+  pre.doc span.hit { background: var(--mark); }
+  pre.doc b { display: inline-block; width: 2.2em; color: var(--text-2); font-weight: 400; user-select: none; }
+  .decision { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .decision button { font: inherit; padding: 6px 12px; border-radius: 6px; cursor: pointer;
+                     border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+  .decision textarea { width: 100%; font: inherit; padding: 6px; border-radius: 6px; border: 1px solid var(--line);
+                       background: var(--bg); color: var(--text); }
+  .kv { display: grid; grid-template-columns: 150px 1fr; gap: 2px 12px; font-size: 13px; }
+  .kv div:nth-child(odd) { color: var(--text-2); }
+  footer { color: var(--text-2); font-size: 12px; padding: 0 28px 28px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1 id="title">Tenant file review</h1>
+    <div class="sub" id="scope"></div>
+  </div>
+  <div class="source" role="group" aria-label="Data source">
+    <span class="badge">Synthetic data · prototype</span>
+    <button id="src-sample" aria-pressed="true">Sample engagement</button>
+    <button id="src-real" aria-pressed="false">Latest real run</button>
+  </div>
+</header>
+
+<main>
+  <section class="tiles" id="tiles" aria-label="Summary"></section>
+
+  <section class="panel">
+    <h2>Results by rule</h2>
+    <div class="rulebars" id="rulebars"></div>
+    <div class="legend">
+      <span><i style="background:var(--good)"></i>✓ Met</span>
+      <span><i style="background:var(--crit)"></i>✕ Not met</span>
+      <span><i style="background:var(--warn)"></i>? Needs review</span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Tenant files <span class="sub" id="count"></span></h2>
+    <div class="controls">
+      <button class="chip" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" data-f="Not met" aria-pressed="false">✕ Not met</button>
+      <button class="chip" data-f="Needs review" aria-pressed="false">? Needs review</button>
+      <button class="chip" data-f="Met" aria-pressed="false">✓ Met</button>
+      <input type="search" id="q" placeholder="Search name, unit or file" aria-label="Search files">
+    </div>
+    <table>
+      <thead><tr>
+        <th data-s="overall">Status</th><th data-s="id">File</th><th data-s="unit">Unit</th>
+        <th data-s="head_of_household">Head of household</th><th>What needs attention</th>
+        <th class="num" data-s="seconds">Seconds</th><th class="num" data-s="tokens">Tokens</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+</main>
+
+<aside class="drawer" id="drawer" aria-label="File detail" aria-hidden="true"></aside>
+
+<footer id="foot"></footer>
+
+<script>
+const ICON = { "Met": "✓", "Not met": "✕", "Needs review": "?" };
+const CLS = { "Met": "met", "Not met": "not", "Needs review": "rev" };
+const RANK = { "Not met": 0, "Needs review": 1, "Met": 2 };
+const FIELD_NAMES = { certified_income: "Certified income", verified_income: "Verified income",
+                      effective_date: "Effective date", signature_date: "Signature date" };
+const RULE_NAMES = { income_matches: "Income matches verification", signature_on_time: "Signed on or before effective date" };
+let data = null, filter = "all", sortKey = "overall", sortDir = 1;
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const chip = s => `<span class="status ${CLS[s]}"><i aria-hidden="true">${ICON[s]}</i>${esc(s)}</span>`;
+const money = n => "$" + n.toFixed(n < 1 ? 4 : 2);
+
+async function load(which) {
+  document.getElementById("src-sample").setAttribute("aria-pressed", which === "sample");
+  document.getElementById("src-real").setAttribute("aria-pressed", which === "real");
+  try {
+    const r = await fetch(which === "sample" ? "sample-results.json" : "results.json", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    data = await r.json();
+  } catch (e) {
+    data = { engagement: { property: "No real run published yet", scope: "Run `uv run tfc` to write docs/results.json" }, files: [] };
+  }
+  closeDrawer();
+  render();
+}
+
+function render() {
+  const e = data.engagement, f = data.files;
+  document.getElementById("title").textContent = "Tenant file review · " + e.property;
+  document.getElementById("scope").textContent = e.scope || "";
+  const by = s => f.filter(x => x.overall === s).length;
+  const fields = f.flatMap(x => Object.values(x.fields).filter(v => v.text));
+  const cites = fields.filter(v => v.citation_ok).length;
+  const secs = f.reduce((a, x) => a + x.seconds, 0), cost = f.reduce((a, x) => a + x.cost_usd, 0);
+  const tile = (k, v, n) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="n">${n}</div></div>`;
+  document.getElementById("tiles").innerHTML = f.length ? [
+    tile("Files reviewed", f.length, "tenant files"),
+    tile("✕ Not met", by("Not met"), "exceptions to write up"),
+    tile("? Needs review", by("Needs review"), "auditor must look"),
+    tile("✓ Met", by("Met"), "no exceptions"),
+    tile("Citations verified", `${cites}/${fields.length}`, "values found on the cited line"),
+    tile("Seconds per file", (secs / f.length).toFixed(1), `${money(cost)} model cost in total`),
+  ].join("") : tile("Files reviewed", 0, "nothing to show yet");
+
+  const rules = Object.keys(RULE_NAMES);
+  document.getElementById("rulebars").innerHTML = rules.map(rule => {
+    const counts = { "Met": 0, "Not met": 0, "Needs review": 0 };
+    f.forEach(x => { const r = x.rules.find(r => r.rule === rule); if (r) counts[r.status]++; });
+    const total = f.length || 1, color = { "Met": "var(--good)", "Not met": "var(--crit)", "Needs review": "var(--warn)" };
+    const segs = Object.entries(counts).filter(([, n]) => n).map(([s, n]) =>
+      `<span style="width:${100 * n / total}%;background:${color[s]}" title="${s}: ${n} of ${f.length}"></span>`).join("");
+    return `<div><div class="rb-label"><span>${RULE_NAMES[rule]}</span>
+      <span class="sub">${counts["Met"]} met · ${counts["Not met"]} not met · ${counts["Needs review"]} review</span></div>
+      <div class="bar" role="img" aria-label="${RULE_NAMES[rule]}: ${counts["Met"]} met, ${counts["Not met"]} not met, ${counts["Needs review"]} needs review">${segs}</div></div>`;
+  }).join("");
+
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const val = (x, k) => k === "overall" ? RANK[x.overall] : k === "tokens" ? x.input_tokens + x.output_tokens : x[k];
+  const shown = f.filter(x => (filter === "all" || x.overall === filter) &&
+      (!q || [x.id, x.unit, x.head_of_household].join(" ").toLowerCase().includes(q)))
+    .sort((a, b) => (val(a, sortKey) > val(b, sortKey) ? 1 : val(a, sortKey) < val(b, sortKey) ? -1 : 0) * sortDir
+                    || a.id.localeCompare(b.id));
+  document.getElementById("count").textContent = `(${shown.length} of ${f.length})`;
+  document.getElementById("rows").innerHTML = shown.map(x => {
+    const issues = x.rules.filter(r => r.status !== "Met").map(r => esc(r.reason)).join("<br>") || "—";
+    return `<tr tabindex="0" data-id="${esc(x.id)}"><td>${chip(x.overall)}</td><td>${esc(x.id)}</td><td>${esc(x.unit)}</td>
+      <td>${esc(x.head_of_household)}</td><td class="why">${issues}</td>
+      <td class="num">${x.seconds.toFixed(1)}</td><td class="num">${(x.input_tokens + x.output_tokens).toLocaleString()}</td></tr>`;
+  }).join("");
+
+  document.getElementById("foot").innerHTML = f.length ?
+    `Run: model <b>${esc(e.model)}</b> · prompt ${esc(e.prompt_version)} · income tolerance $${esc(e.income_tolerance)} · generated ${esc(e.generated_at)} · source: ${esc(e.source)}.
+     The model only extracts values and cites a line; plain Python checks each citation and applies the rules.` : "";
+}
+
+function openDrawer(id) {
+  const x = data.files.find(f => f.id === id); if (!x) return;
+  const lines = (x.document_text || "").split("\n");
+  const hits = new Set(Object.values(x.fields).map(v => v.line).filter(Boolean));
+  const fieldRows = Object.entries(x.fields).map(([k, v]) => `
+    <div class="fieldrow"><div class="name">${FIELD_NAMES[k] || k}</div>
+      <div><b>${v.text ? esc(v.text) : "<span class='bad'>not found</span>"}</b>
+        ${v.line ? `<div class="cite">${esc(v.document)} · line ${v.line}
+          ${v.citation_ok ? "<span class='ok'>✓ citation verified</span>" : "<span class='bad'>✕ value not on cited line</span>"}</div>` : ""}
+      </div></div>`).join("");
+  const ruleRows = x.rules.map(r => `<div class="fieldrow"><div class="name">${RULE_NAMES[r.rule] || r.rule}</div>
+      <div>${chip(r.status)} <span class="why">${esc(r.reason)}</span></div></div>`).join("");
+  const saved = JSON.parse(localStorage.getItem("decision:" + x.id) || "null");
+  const d = document.getElementById("drawer");
+  d.innerHTML = `<button class="close" id="close">Close</button>
+    <h3>${esc(x.id)} · Unit ${esc(x.unit)} · ${esc(x.head_of_household)}</h3>
+    <div style="margin-top:6px">${chip(x.overall)}</div>
+    <h4>Rules</h4>${ruleRows}
+    <h4>Extracted values</h4>${fieldRows}
+    <h4>Source document (cited lines highlighted)</h4>
+    <pre class="doc">${lines.map((l, i) => `<span class="${hits.has(i + 1) ? "hit" : ""}"><b>${i + 1}</b>${esc(l)}</span>`).join("")}</pre>
+    <h4>Auditor decision</h4>
+    <div class="decision">
+      <button data-d="Accepted">Accept result</button><button data-d="Overridden">Override</button>
+      <span class="sub" id="dstate">${saved ? `${esc(saved.d)}${saved.note ? ": " + esc(saved.note) : ""} (saved in this browser only)` : "No decision yet"}</span>
+      <textarea id="note" rows="2" placeholder="Note for the workpaper (required to override)">${esc(saved?.note || "")}</textarea>
+    </div>
+    <h4>Model run</h4>
+    <div class="kv"><div>Tokens in / out</div><div>${x.input_tokens.toLocaleString()} / ${x.output_tokens.toLocaleString()}</div>
+      <div>Seconds</div><div>${x.seconds.toFixed(2)}</div><div>Cost</div><div>${money(x.cost_usd)}</div></div>`;
+  d.classList.add("open"); d.setAttribute("aria-hidden", "false");
+  document.getElementById("close").onclick = closeDrawer;
+  d.querySelectorAll("[data-d]").forEach(b => b.onclick = () => {
+    const note = document.getElementById("note").value.trim();
+    if (b.dataset.d === "Overridden" && !note) { document.getElementById("dstate").textContent = "Add a note to override."; return; }
+    localStorage.setItem("decision:" + x.id, JSON.stringify({ d: b.dataset.d, note }));
+    document.getElementById("dstate").textContent = `${b.dataset.d}${note ? ": " + note : ""} (saved in this browser only)`;
+  });
+  document.getElementById("close").focus();
+}
+function closeDrawer() { const d = document.getElementById("drawer"); d.classList.remove("open"); d.setAttribute("aria-hidden", "true"); }
+
+document.getElementById("rows").addEventListener("click", e => { const tr = e.target.closest("tr"); if (tr) openDrawer(tr.dataset.id); });
+document.getElementById("rows").addEventListener("keydown", e => { if (e.key === "Enter") { const tr = e.target.closest("tr"); if (tr) openDrawer(tr.dataset.id); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+document.querySelectorAll(".chip").forEach(c => c.onclick = () => {
+  filter = c.dataset.f; document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === c)); render(); });
+document.querySelectorAll("th[data-s]").forEach(th => th.onclick = () => {
+  sortDir = sortKey === th.dataset.s ? -sortDir : 1; sortKey = th.dataset.s; render(); });
+document.getElementById("q").oninput = render;
+document.getElementById("src-sample").onclick = () => load("sample");
+document.getElementById("src-real").onclick = () => load("real");
+load("sample");
+</script>
+</body>
+</html>
