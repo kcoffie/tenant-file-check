@@ -1,0 +1,20 @@
+# Build log: what broke, what the gates caught
+
+Kept as we go, so "what broke" is a record, not a memory.
+
+## What broke
+| # | What happened | Caught by | Fix |
+|---|---|---|---|
+| 1 | Rule tests written before the rules existed sat untracked; the pre-commit hook ran them and blocked an unrelated commit | pre-commit hook | Set them aside for that commit; they land with the rules |
+| 2 | A hand mutation (sed with parentheses in the pattern) silently didn't apply, so the "surviving mutant" was fake | reading the result, not trusting it | Re-ran with an exact string replace; both mutants killed. A mutation tool would have caught this |
+| 3 | GitHub Pages' first build was cancelled by the next push | Pages status check | Normal; the next build deployed |
+
+## Mutation checks (tests seen failing)
+| Code | Mutation | Tests that went red |
+|---|---|---|
+| `rules.py` | not written yet: all 12 rule tests ran red before the rules existed | 12 of 12 |
+| `citations.py` | skip the "line is inside the cited document" check | `test_line_in_the_other_document_fails` |
+| `citations.py` | skip the "value is on the cited line" check | `test_value_not_on_cited_line_fails`, `test_invented_value_fails` |
+
+## Reviewer catches
+See `docs/REVIEW_LOG.md` (after the fresh-context review).
