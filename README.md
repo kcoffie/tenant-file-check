@@ -4,7 +4,7 @@
 files, extracts the fields an auditor checks **with a citation for every value**, Python verifies
 each citation, and plain Python rules (no model) decide compliance.
 
-Built in one two-hour session to show *how* I run AI-first work: prototype the UI with
+Built in one morning to show *how* I run AI-first work: prototype the UI with
 stakeholders, keep the model's job small, and put gates around everything.
 Synthetic data only. This is a prototype, not a product.
 
@@ -95,24 +95,26 @@ Full rows in [`docs/LEDGER.md`](docs/LEDGER.md); a test keeps this table in step
 
 | Gate | Caught | Should have caught |
 |---|---|---|
-| reviewer | 39 | 0 |
+| reviewer | 45 | 1 |
 | owner | 1 | 0 |
 | hook | 2 | 0 |
-| build | 1 | 23 |
-| test | 1 | 16 |
+| build | 2 | 26 |
+| test | 1 | 19 |
 | mutation | 2 | 1 |
 | architect | 0 | 2 |
 | CI | 0 | 1 |
 | runtime | 0 | 0 |
-| **Escaped to main** | **9** | |
+| **Escaped to main** | **19** | |
 
-**Headline:** the reviewer caught 39 of 46; 16 of 46 should have been caught by a test; 9 reached main.
+**Headline:** the reviewer caught 45 of 53; 19 of 53 should have been caught by a test; 19 reached main.
 
-About half the findings (23 of 46) should never have been written: mostly docs and claims that
-said more than the code did, which the building agent should have checked. Tests missed 16 they
+About half the findings (26 of 53) should never have been written: mostly docs and claims that
+said more than the code did, which the building agent should have checked. Tests missed 19 they
 should have caught, and the code bugs that mattered were all test gaps: the tests were written for
-a model that behaves, not one that cites the wrong field. Every escape to main predates running the
-review before the PR (REQ-011) except one: the branch-name gap, documented and still open.
+a model that behaves, not one that cites the wrong field. Of the 19 escapes
+to main, 9 were introduced before CI required a recorded review (REQ-011, #13) and 10 in #13 or
+later: the branch-name gap, documented and still open, and mistakes in the ledger, its tests,
+the review log and the session 1 handoff, since fixed.
 
 ## What I'd do differently in production
 - **Data stays in the firm's cloud.** Real tenant files hold income and identity data; the model

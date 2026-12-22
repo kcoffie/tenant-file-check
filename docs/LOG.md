@@ -15,6 +15,10 @@ which should have, is scored in [`LEDGER.md`](LEDGER.md).
 | 7 | Review-gate mutant "ignore the verdict" survived the first tests (#13) | hand mutation | Added a test: changes-requested with must 0 still fails |
 | 8 | A comment line over 100 characters (#13) | pre-commit hook (ruff) | Shortened it |
 | 9 | Session-check mutant "always exit 0" survived (#8): the same gap as #7, a recorded lesson not applied | hand mutation | Added an exit-code test |
+| 10 | The session 1 handoff said seven merged branches remained on origin; only #10's did. Likely counted from stale local tracking refs. It passed Review 10 and reached main (#17) | checking each branch against GitHub before deleting | Handoff corrected; count branches with `git ls-remote --heads origin` |
+| 11 | The escape total was too low: a ledger row introduced in #14 and fixed in #15 was labelled "before PR", and the sentence counting late escapes was typed by hand | reviewer (Review 11) | Row relabelled; two tests now tie "open for" to the introduced and fixed columns and compute the sentence |
+| 12 | The escape total was still too low: two more rows were labelled "before PR" though the defect was on main, and the new test misread rows that named a branch or an issue | reviewer (Review 12) | Rows relabelled; an escape must now name the PR that introduced it, or the test fails |
+| 13 | The builder's check of the "before PR" rows against git missed one: an unescaped pipe in `REVIEW_LOG.md` was on main from #13 | reviewer (Review 13), who checked all 52 rows | Row relabelled and totals recounted. No test can catch a row whose two PR cells are wrong together |
 
 ## Mutation checks (tests seen failing)
 | Code | Mutation | Tests that went red |
