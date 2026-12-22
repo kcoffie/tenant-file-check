@@ -102,7 +102,8 @@ after the reviewer's fixes made the citation check stricter. Run logs are in `ru
 **What runs:** `uv run tfc` reads five tenant files, extracts four cited values per file, checks
 every citation in Python, applies two plain-Python rules, and writes a table, a run log and the
 dashboard's "Latest real run" data.
-**What broke:** see `docs/LOG.md`. Each break was caught by a gate or by checking a result
+**What broke:** see `docs/LOG.md`, and [`docs/LEDGER.md`](docs/LEDGER.md) for which gate caught each defect
+and which should have (the reviewer caught 10 of 16; 7 should have been tests). Each break was caught by a gate or by checking a result
 instead of trusting it.
 **Not proven yet:** five clean synthetic files say nothing about scanned PDFs, messy layouts or
 real volume. The next step is a labelled eval set of real (de-identified) files.

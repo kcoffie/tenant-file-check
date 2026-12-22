@@ -38,6 +38,11 @@ with the diff.
 | Reviewer | Before every PR is opened | `reviewer` agent in three passes: correctness, then a separate test audit with mutations, then docs vs code and secrets; ends with a `REVIEW-SUMMARY` that CI checks | Bugs the builder can't see in its own work |
 | Owner | Merge, rules, anything outward-facing | The owner reads the PR and says merge; owns `src/tfc/rules.py` | Changes the owner hasn't read reaching main |
 
+## Measuring the gates
+Every defect gets a row in `docs/LEDGER.md` in the same session: the gate that caught it, the gate
+that should have, and how long it was open. The scorecard shows which gate is weak; anything
+`on main` is a gate failure to explain.
+
 ## Rules for tests
 1. Expected values come from the requirement or the data, never pasted from output.
 2. Every test is seen failing once: break the code, watch it go red, restore.

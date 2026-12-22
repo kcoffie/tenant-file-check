@@ -23,5 +23,6 @@ Synthetic data only: no real people, addresses or organizations, ever.
 - Each new test was seen failing first (break the code, watch it go red, restore).
 - Before the PR is opened, the `reviewer` agent (`.claude/agents/reviewer.md`) reviews the branch in a fresh context and returns must / should / nit. The builder never reviews its own work. No PR opens with a `must` outstanding. Paste the `REVIEW-SUMMARY` into `docs/REVIEW_LOG.md`: CI blocks the merge until the latest one says approve with must 0 (REQ-011). Every finding is logged in `docs/REVIEW_LOG.md` and fixed, or answered with a reason.
 - A new data source, model, document type or rule starts with a design note reviewed by the `architect` agent (`.claude/agents/architect.md`) before code.
+- Every defect found is added to `docs/LEDGER.md` (caught by, should have been caught by, open for).
 - A real-model run recorded: tokens, seconds and cost per file in `runs/`, summary in the README.
 - README says what runs, what broke, and the numbers.

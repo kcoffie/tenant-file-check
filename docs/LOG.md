@@ -1,6 +1,7 @@
 # Build log: what broke, what the gates caught
 
-Kept as we go, so "what broke" is a record, not a memory.
+Kept as we go, so "what broke" is a record, not a memory. Which gate caught each defect, and
+which should have, is scored in [`LEDGER.md`](LEDGER.md).
 
 ## What broke
 | # | What happened | Caught by | Fix |
