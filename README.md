@@ -60,27 +60,27 @@ CI's required `gates` check adds one step of its own: a branch fails until a rev
 The full order of work is in [`docs/ENGINEERING_PROCESS.md`](docs/ENGINEERING_PROCESS.md), including the day the process slipped.
 
 ## Gate scorecard: are the gates doing their jobs?
-Every defect found today, scored by the gate that caught it and the gate that should have.
+Every defect found today (each must or should review finding, and each build break), scored by the gate that caught it and the gate that should have.
 Full rows in [`docs/LEDGER.md`](docs/LEDGER.md); a test keeps this table in step with them.
 
 | Gate | Caught | Should have caught |
 |---|---|---|
-| reviewer | 27 | 0 |
+| reviewer | 31 | 0 |
 | owner | 1 | 0 |
 | hook | 2 | 0 |
-| build | 1 | 16 |
-| test | 1 | 10 |
+| build | 1 | 18 |
+| test | 1 | 12 |
 | mutation | 1 | 1 |
 | architect | 0 | 2 |
 | CI | 0 | 1 |
 | runtime | 0 | 0 |
 | **Escaped to main** | **9** | |
 
-**Headline:** the reviewer caught 27 of 33; 10 of 33 should have been caught by a test; 9 reached main.
+**Headline:** the reviewer caught 31 of 37; 12 of 37 should have been caught by a test; 9 reached main.
 
 The tests are the weak gate: they were written for a model that behaves, not one that cites the
-wrong field. Every escape to main predates running the review before the PR (REQ-011), except two
-still open and documented.
+wrong field. Every escape to main predates running the review before the PR (REQ-011) except one:
+the branch-name gap, documented and still open.
 
 ## Why the dashboard came first
 On a real AI project, stakeholders react to a screen, not to a pipeline. The dashboard is what an

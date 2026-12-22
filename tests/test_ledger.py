@@ -79,3 +79,20 @@ def test_escaped_pipes_stay_in_one_cell() -> None:
 def test_readme_shows_the_same_scorecard() -> None:
     table = LEDGER.split("## Scorecard\n", 1)[1].split("\n\n**Headline", 1)[0].strip()
     assert table in (ROOT / "README.md").read_text()
+
+
+@pytest.mark.req("REQ-012")
+def test_scorecard_lists_every_gate_and_sums_to_the_rows() -> None:
+    scorecard = {row[0]: row[1] for row in section("Scorecard")}
+    assert "**Escaped to main**" in scorecard
+    counts = {g: int(n) for g, n in scorecard.items() if g != "**Escaped to main**"}
+    assert set(counts) == gates()
+    assert sum(counts.values()) == len(section("Defects"))
+
+
+@pytest.mark.req("REQ-012")
+def test_reviews_table_accounts_for_every_reviewer_row() -> None:
+    reviews = section("Reviews")
+    findings = sum(int(r[3]) + int(r[4]) for r in reviews)
+    reviewer_rows = sum(first_word(r[CAUGHT]) == "reviewer" for r in section("Defects"))
+    assert findings == reviewer_rows

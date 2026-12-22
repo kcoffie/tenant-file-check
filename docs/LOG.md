@@ -11,7 +11,7 @@ which should have, is scored in [`LEDGER.md`](LEDGER.md).
 | 3 | GitHub Pages' first build was cancelled by the next push | Pages status check | Normal; the next build deployed |
 | 4 | Hand-editing `rules.py` left a stray line and a 3-space indent | pytest collection error, before any commit | Fixed the lines; 42 of 42 pass |
 | 5 | `gh` on this machine resolves to another tool, so opening the PR failed | the command's error | Call the GitHub CLI by its full path |
-| 6 | **The reviewer ran after PRs #10 and #11 were merged, not before they were opened.** Two citation bugs reached main; the first turned both planted defects into "Met" (see `REVIEW_LOG.md`) | the reviewer, late | Fixed in #12. The rule now says *before the PR is opened*, and CI enforces it: a branch fails until `REVIEW_LOG.md` records an approving review with no must (REQ-011) |
+| 6 | **The reviewer ran after PRs #10 and #11 were merged, not before they were opened.** Two citation bugs reached main; the first turned both planted defects into "Met" (see `REVIEW_LOG.md`) | the owner, who asked why the review came after the merge; the reviewer found the bugs, late | Fixed in #12. The rule now says *before the PR is opened*, and CI enforces it: a branch fails until `REVIEW_LOG.md` records an approving review with no must (REQ-011) |
 | 7 | Review-gate mutant "ignore the verdict" survived the first tests (#13) | hand mutation | Added a test: changes-requested with must 0 still fails |
 | 8 | A comment line over 100 characters (#13) | pre-commit hook (ruff) | Shortened it |
 

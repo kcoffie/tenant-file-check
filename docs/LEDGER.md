@@ -19,23 +19,23 @@ the right one.
 ## Scorecard
 | Gate | Caught | Should have caught |
 |---|---|---|
-| reviewer | 27 | 0 |
+| reviewer | 31 | 0 |
 | owner | 1 | 0 |
 | hook | 2 | 0 |
-| build | 1 | 16 |
-| test | 1 | 10 |
+| build | 1 | 18 |
+| test | 1 | 12 |
 | mutation | 1 | 1 |
 | architect | 0 | 2 |
 | CI | 0 | 1 |
 | runtime | 0 | 0 |
 | **Escaped to main** | **9** | |
 
-**Headline:** the reviewer caught 27 of 33; 10 of 33 should have been caught by a test; 9 reached main.
+**Headline:** the reviewer caught 31 of 37; 12 of 37 should have been caught by a test; 9 reached main.
 
 **What it says (12-22):** the reviewer is carrying the load, and much of what it caught should
 have been a test: the tests were written for a model that behaves, not one that cites the wrong
-field. Every escape came from before the review ran ahead of the PR (REQ-011), except the two
-still open, which are deferred or documented.
+field. Every escape came from before the review ran ahead of the PR (REQ-011) except one: the
+branch-name gap, documented and still open.
 
 ## Defects
 | Found | Introduced in | Fixed in | What | Caught by | Should have been caught by | Open for |
@@ -49,7 +49,7 @@ still open, which are deferred or documented.
 | 12-22 | #11 | #12 | Four untested branches: unreadable date, precedence, source line, false alarms | reviewer (mutation) | test | on main |
 | 12-22 | #11 | #12 (partly) | REQ-007, 009, 010 tests don't prove their acceptance; CLI smoke test and `.env`-untracked check still deferred | reviewer | test | on main (open) |
 | 12-22 | #11 | #12 | README numbers came from git-ignored run logs | reviewer | build | on main |
-| 12-22 | first README | #12 | A fresh clone had no pre-commit gate (`core.hooksPath` only set locally) | reviewer | build | on main |
+| 12-22 | f7c324f (no PR) | #12 | A fresh clone had no pre-commit gate (`core.hooksPath` only set locally) | reviewer | build | on main |
 | 12-22 | #10, #11, #12 | #13 | PRs #10 and #11 were reviewed only after merge, and #12 merged with no review at all | owner | CI (REQ-011 didn't exist yet) | on main |
 | 12-22 | #13 | #13 | The process doc claimed the review step was machine-enforced; it wasn't | reviewer | architect | before PR |
 | 12-22 | #13 | #13 | The process doc overstated what the citation bugs did | reviewer | build | before PR |
@@ -73,6 +73,10 @@ still open, which are deferred or documented.
 | 12-22 | this branch | this branch | An unescaped `\|\|` split a table cell as GitHub renders it | reviewer | build | before PR |
 | 12-22 | this branch | this branch | "Ref" meant the PR that introduced a defect in some rows and the fix in others | reviewer | build | before PR |
 | 12-22 | this branch | this branch | Three rows had no record anywhere in the repo | reviewer | build | before PR |
+| 12-22 | this branch | this branch | The ledger test checked only the scorecard rows present: a deleted gate row or Escaped row passed | reviewer (mutation) | test | before PR |
+| 12-22 | this branch | this branch | "Every escape predates REQ-011 except two" was wrong: only one is after it | reviewer | build | before PR |
+| 12-22 | this branch | this branch | Two ledger rows rested on inference, not on the logs | reviewer | build | before PR |
+| 12-22 | this branch | this branch | The Reviews table was not tied to the reviewer rows (a wrong must count passed) | reviewer (mutation) | test | before PR |
 
 ## Reviews
 | Date | Ref | Verdict | Must | Should | Nit |
@@ -82,3 +86,4 @@ still open, which are deferred or documented.
 | 12-22 | Review 3: docs/process-review-before-pr | changes-requested | 2 | 3 | 1 |
 | 12-22 | Review 4: docs/process-review-before-pr | approve | 0 | 3 | 2 |
 | 12-22 | Review 5: docs/gate-ledger | changes-requested | 1 | 5 | 3 |
+| 12-22 | Review 6: docs/gate-ledger | approve | 0 | 4 | 3 |
