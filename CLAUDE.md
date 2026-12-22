@@ -20,6 +20,6 @@ Synthetic data only: no real people, addresses or organizations, ever.
 ## Definition of done
 - All gates green locally and in CI.
 - Each new test was seen failing first (break the code, watch it go red, restore).
-- One fresh-context reviewer pass; every finding logged in `docs/REVIEW_LOG.md` with what was done.
+- Before a PR is merged, the `reviewer` agent (`.claude/agents/reviewer.md`) reviews it in a fresh context. The builder never reviews its own work. Every finding is logged in `docs/REVIEW_LOG.md` and fixed, or answered with a reason.
 - A real-model run recorded: tokens, seconds and cost per file in `runs/`, summary in the README.
 - README says what runs, what broke, and the numbers.

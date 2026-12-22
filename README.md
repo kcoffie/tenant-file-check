@@ -39,7 +39,7 @@ tenant file (.txt)  ->  LLM extraction  ->  citation check  ->  rules (plain Pyt
 | Citation check | `src/tfc/citations.py` | done |
 | CLI: table per file, tokens and seconds, run log | `src/tfc/cli.py` | done |
 | Stakeholder dashboard (sample data, same JSON contract) | `docs/index.html` | done (sample data) |
-| Review log | `docs/REVIEW_LOG.md` | after the reviewer pass |
+| Review log: what the fresh-context reviewer caught | `docs/REVIEW_LOG.md` | done (2 real bugs found and fixed) |
 
 ## The gates (the engineering process)
 The agents are my engineering team; the gates are how I trust their work.
@@ -52,7 +52,7 @@ The agents are my engineering team; the gates are how I trust their work.
 | Eval gate | the 5 files must give the labelled results in `data/expected.json` | inside pytest |
 | Tests seen failing first | tests that pass no matter what (bogus tests) | rule tests were written from the spec and ran red before the rules existed |
 | Citation check | hallucinated or misplaced values | at runtime, every value |
-| Fresh-context reviewer | what the builder can't see in its own work | before "done", logged in `docs/REVIEW_LOG.md` |
+| Fresh-context reviewer (`.claude/agents/reviewer.md`) | what the builder can't see in its own work | before every merge, logged in `docs/REVIEW_LOG.md` |
 
 One script, [`scripts/gate.sh`](scripts/gate.sh), runs locally and in CI, so "green" means the same thing in both places.
 
@@ -76,6 +76,7 @@ product share one data contract from day one.
 ## Run it
 ```bash
 uv sync                      # Python 3.12, deps
+git config core.hooksPath .githooks   # turn on the pre-commit gate
 ./scripts/gate.sh            # all gates
 cp .env.example .env         # add ANTHROPIC_API_KEY (git-ignored)
 uv run tfc                   # check data/tenants/, print the table, write docs/results.json
@@ -83,7 +84,8 @@ cd docs && python3 -m http.server   # dashboard at http://localhost:8000
 ```
 
 ## Results
-Real model (`claude-opus-5-5`, prompt `41536cff`) on all 5 files, run 3 times on 12-22:
+Real model (`claude-opus-5-5`, prompt `41536cff`) on all 5 files, run 3 times on 12-22, then once more
+after the reviewer's fixes made the citation check stricter. Run logs are in `runs/`.
 
 | Measure | Result |
 |---|---|
@@ -92,7 +94,7 @@ Real model (`claude-opus-5-5`, prompt `41536cff`) on all 5 files, run 3 times on
 | Citations verified | 19 of 19 values per run; the one blank (T04 signature) was correctly reported as blank |
 | Seconds per file | 2.0 to 2.1 average |
 | Cost per file | about $0.009 (about 1,600 tokens) |
-| Run-to-run variance | none: the same statuses and citations in all 3 runs |
+| Run-to-run variance | none: the same statuses and citations in all 4 runs |
 
 **What runs:** `uv run tfc` reads five tenant files, extracts four cited values per file, checks
 every citation in Python, applies two plain-Python rules, and writes a table, a run log and the

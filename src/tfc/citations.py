@@ -1,7 +1,8 @@
 """Check every citation against the file itself. The model's word is not enough.
 
-A citation passes only if the cited line exists, sits inside the cited
-document, and contains the value exactly as the model copied it.
+A citation passes only if the cited line exists, sits inside the document
+that field must come from, is that field's labelled line, and holds exactly
+the value the model copied (the whole value, not a piece of it).
 """
 
 import re
@@ -10,6 +11,14 @@ from dataclasses import dataclass
 from tfc.schema import CitedValue
 
 HEADER = re.compile(r"^=== DOCUMENT: (.+) ===$")
+
+# Where each field must come from: (document name prefix, line label).
+FIELDS = {
+    "certified_income": ("HUD-50059", "Total annual household income:"),
+    "verified_income": ("Verification of Employment", "Gross annual earnings:"),
+    "effective_date": ("HUD-50059", "Effective date:"),
+    "signature_date": ("HUD-50059", "Date signed:"),
+}
 
 
 @dataclass(frozen=True)
@@ -33,9 +42,12 @@ def _same_document(cited: str, actual: str) -> bool:
     return actual.casefold().startswith(cited.strip().casefold())
 
 
-def check_citation(value: CitedValue, lines: list[str]) -> CitationCheck:
+def check_citation(value: CitedValue, lines: list[str], field: str) -> CitationCheck:
+    expected_document, label = FIELDS[field]
     if value.text is None:
         return CitationCheck(True, "no value claimed")
+    if not value.text.strip():
+        return CitationCheck(False, "empty value")
     if value.line is None or not 1 <= value.line <= len(lines):
         return CitationCheck(False, f"cited line {value.line} is not in the file")
     if value.document is None:
@@ -44,8 +56,13 @@ def check_citation(value: CitedValue, lines: list[str]) -> CitationCheck:
     matches = [name for name in ranges if _same_document(value.document, name)]
     if len(matches) != 1:
         return CitationCheck(False, f"cited document '{value.document}' is not in the file")
+    if not _same_document(expected_document, matches[0]):
+        return CitationCheck(False, f"{field} must come from '{expected_document}'")
     if value.line not in ranges[matches[0]]:
         return CitationCheck(False, f"line {value.line} is not inside '{matches[0]}'")
-    if value.text.strip() not in lines[value.line - 1]:
-        return CitationCheck(False, f"'{value.text}' is not on line {value.line}")
+    line = lines[value.line - 1]
+    if not line.startswith(label):
+        return CitationCheck(False, f"line {value.line} is not the '{label}' line")
+    if line[len(label) :].strip() != value.text.strip():
+        return CitationCheck(False, f"'{value.text}' is not the value on line {value.line}")
     return CitationCheck(True, "value found on the cited line")
