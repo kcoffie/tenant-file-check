@@ -20,24 +20,25 @@ the right one.
 ## Scorecard
 | Gate | Caught | Should have caught |
 |---|---|---|
-| reviewer | 39 | 0 |
+| reviewer | 39 | 1 |
 | owner | 1 | 0 |
 | hook | 2 | 0 |
-| build | 1 | 23 |
+| build | 2 | 23 |
 | test | 1 | 16 |
 | mutation | 2 | 1 |
 | architect | 0 | 2 |
 | CI | 0 | 1 |
 | runtime | 0 | 0 |
-| **Escaped to main** | **9** | |
+| **Escaped to main** | **10** | |
 
-**Headline:** the reviewer caught 39 of 46; 16 of 46 should have been caught by a test; 9 reached main.
+**Headline:** the reviewer caught 39 of 47; 16 of 47 should have been caught by a test; 10 reached main.
 
-**What it says (12-22):** About half the findings (23 of 46) should never have been written: mostly docs and claims that
+**What it says (12-22):** About half the findings (23 of 47) should never have been written: mostly docs and claims that
 said more than the code did, which the building agent should have checked. Tests missed 16 they
 should have caught, and the code bugs that mattered were all test gaps: the tests were written for
 a model that behaves, not one that cites the wrong field. Every escape to main predates running the
-review before the PR (REQ-011) except one: the branch-name gap, documented and still open.
+review before the PR (REQ-011) except two: the branch-name gap, documented and still open, and a
+wrong branch count in the session 1 handoff, since fixed.
 
 ## Defects
 | Found | Introduced in | Fixed in | What | Caught by | Should have been caught by | Open for |
@@ -86,8 +87,9 @@ review before the PR (REQ-011) except one: the branch-name gap, documented and s
 | 12-22 | #8 branch | #8 branch | `git pull` and `gh` failures didn't reach the scripts' exit code; `gh` path hard-coded | reviewer | build | before PR |
 | 12-22 | #8 branch | #8 branch | The new ledger row had no `LOG.md` entry; merged rows still said "this branch" | reviewer | build | before PR |
 | 12-22 | how-i-start branch | how-i-start branch | README claimed prototype and product "can't drift apart"; the test checks shape, not values (tolerance $50 vs $24) | reviewer | build | before PR |
-| 12-22 | handoff branch | handoff branch | The handoff (and the builder's chat summaries) said "none since CI enforced the review"; one escape, the branch-name gap, came after | reviewer | build | before PR |
-| 12-22 | handoff branch | handoff branch | The handoff said "no other branches"; seven merged branches remain on origin | reviewer | build | before PR |
+| 12-22 | #17 | #17 | The handoff (and the builder's chat summaries) said "none since CI enforced the review"; one escape, the branch-name gap, came after | reviewer | build | before PR |
+| 12-22 | #17 | #17 | The handoff said "no other branches"; merged branches remained on origin (the count given, seven, was itself wrong: next row) | reviewer | build | before PR |
+| 12-22 | #17 | session 2 handoff branch | The corrected handoff said seven merged branches remained on origin; GitHub shows one did, the rest were deleted at merge | build | reviewer (it approved the count) | on main |
 
 ## Reviews
 | Date | Ref | Verdict | Must | Should | Nit |

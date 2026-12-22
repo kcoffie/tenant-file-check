@@ -15,6 +15,7 @@ which should have, is scored in [`LEDGER.md`](LEDGER.md).
 | 7 | Review-gate mutant "ignore the verdict" survived the first tests (#13) | hand mutation | Added a test: changes-requested with must 0 still fails |
 | 8 | A comment line over 100 characters (#13) | pre-commit hook (ruff) | Shortened it |
 | 9 | Session-check mutant "always exit 0" survived (#8): the same gap as #7, a recorded lesson not applied | hand mutation | Added an exit-code test |
+| 10 | The session 1 handoff said seven merged branches remained on origin; only #10's did. Likely counted from stale local tracking refs. It passed Review 10 and reached main (#17) | checking each branch against GitHub before deleting | Handoff corrected; count branches with `git ls-remote --heads origin` |
 
 ## Mutation checks (tests seen failing)
 | Code | Mutation | Tests that went red |
