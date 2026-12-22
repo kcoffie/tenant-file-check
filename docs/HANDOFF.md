@@ -21,8 +21,10 @@ Last updated: 2026-12-22 (end of the first session)
    of `main(["--fake"])` writing into a temp folder. Done when REQ-007's acceptance is tested.
 3. **Tie approvals to a commit** (known gap): a `commit:` line in `REVIEW-SUMMARY`; CI fails if
    code changed after it. Done when a push after approval turns the review gate red.
-4. **Server-side refusal fallback** on the Claude call, if the owner wants it.
-5. **Ledger to JSON** for a dashboard tab, when there's time.
+4. **Type the statuses** (`Literal["Met", "Not met", "Needs review"]` in `results.py`) so a typo in
+   either JSON file fails REQ-009 instead of being miscounted by the dashboard (Review 8).
+5. **Server-side refusal fallback** on the Claude call, if the owner wants it.
+6. **Ledger to JSON** for a dashboard tab, when there's time.
 
 ## Session record
 - 12-22: built the slice in one session: synthetic data, schema, model interface, citation check,
