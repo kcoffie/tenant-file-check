@@ -15,31 +15,31 @@ from the rows, and checks every row's gate and "open for" words.
 a test fail; runtime: the citation check on a real run). `—` means the gate that caught it was
 the right one.
 **Open for:** `before commit`, `before PR`, `on main` (escaped, since fixed), `on main (open)`.
-**Introduced in / Fixed in:** the PR (or commit, or this branch).
+**Introduced in / Fixed in:** the PR (or commit, or the exact branch name until it has a PR).
 
 ## Scorecard
 | Gate | Caught | Should have caught |
 |---|---|---|
-| reviewer | 44 | 1 |
+| reviewer | 45 | 1 |
 | owner | 1 | 0 |
 | hook | 2 | 0 |
-| build | 2 | 25 |
+| build | 2 | 26 |
 | test | 1 | 19 |
 | mutation | 2 | 1 |
 | architect | 0 | 2 |
 | CI | 0 | 1 |
 | runtime | 0 | 0 |
-| **Escaped to main** | **17** | |
+| **Escaped to main** | **19** | |
 
-**Headline:** the reviewer caught 44 of 52; 19 of 52 should have been caught by a test; 17 reached main.
+**Headline:** the reviewer caught 45 of 53; 19 of 53 should have been caught by a test; 19 reached main.
 
-**What it says (12-22):** About half the findings (25 of 52) should never have been written: mostly docs and claims that
+**What it says (12-22):** About half the findings (26 of 53) should never have been written: mostly docs and claims that
 said more than the code did, which the building agent should have checked. Tests missed 19 they
 should have caught, and the code bugs that mattered were all test gaps: the tests were written for
-a model that behaves, not one that cites the wrong field. Of the 17 escapes
-to main, 9 were introduced before CI required a recorded review (REQ-011, #13) and 8 in #13 or
-later: the branch-name gap, documented and still open, and mistakes in the ledger, its tests
-and the session 1 handoff, since fixed.
+a model that behaves, not one that cites the wrong field. Of the 19 escapes
+to main, 9 were introduced before CI required a recorded review (REQ-011, #13) and 10 in #13 or
+later: the branch-name gap, documented and still open, and mistakes in the ledger, its tests,
+the review log and the session 1 handoff, since fixed.
 
 ## Defects
 | Found | Introduced in | Fixed in | What | Caught by | Should have been caught by | Open for |
@@ -74,7 +74,7 @@ and the session 1 handoff, since fixed.
 | 12-22 | #14 | #14 | The first ledger left out 9 logged findings and mixed counting units | reviewer | build | before PR |
 | 12-22 | #14 | #14 | The first ledger double-counted the late review and hid #12's unreviewed merge | reviewer | build | before PR |
 | 12-22 | #14 | #14 | The ledger test let "open for" typos, prose numbers and README numbers drift | reviewer (mutation) | test | before PR |
-| 12-22 | #14 | #14 | An unescaped `\|\|` split a table cell as GitHub renders it | reviewer | build | before PR |
+| 12-22 | #13 | #14 | An unescaped `\|\|` split a table cell as GitHub renders it (the copy in `REVIEW_LOG.md` was on main; the ledger's own copy never was) | reviewer | build | on main |
 | 12-22 | #14 | #14 | "Ref" meant the PR that introduced a defect in some rows and the fix in others | reviewer | build | before PR |
 | 12-22 | #14 | #14 | Three rows had no record anywhere in the repo | reviewer | build | before PR |
 | 12-22 | #14 | #14 | The ledger test checked only the scorecard rows present: a deleted gate row or Escaped row passed | reviewer (mutation) | test | before PR |
@@ -96,6 +96,7 @@ and the session 1 handoff, since fixed.
 | 12-22 | #14 | docs/handoff-end-of-session-2 | The `tfc --fake` row said introduced in #13, before PR; git shows it was on main from #12 | reviewer | build (check git, not memory) | on main |
 | 12-22 | #15 | docs/handoff-end-of-session-2 | One row mixed a branch-only defect with one that was on main, scored "before PR" | reviewer | build | on main |
 | 12-22 | docs/handoff-end-of-session-2 | docs/handoff-end-of-session-2 | The new late-escape test read an issue number or branch name as "before the review gate" | reviewer (mutation) | test | before PR |
+| 12-22 | #14 | docs/handoff-end-of-session-2 | The unescaped-pipe row said introduced in #14, before PR; one copy was on main from #13 | reviewer | build (check git, not memory) | on main |
 
 ## Reviews
 | Date | Ref | Verdict | Must | Should | Nit |
@@ -112,3 +113,4 @@ and the session 1 handoff, since fixed.
 | 12-22 | Review 10: docs/handoff-end-of-session-1 | approve | 0 | 0 | 2 |
 | 12-22 | Review 11: docs/handoff-end-of-session-2 | changes-requested | 1 | 1 | 1 |
 | 12-22 | Review 12: docs/handoff-end-of-session-2 | changes-requested | 1 | 2 | 2 |
+| 12-22 | Review 13: docs/handoff-end-of-session-2 | changes-requested | 1 | 0 | 1 |

@@ -95,26 +95,26 @@ Full rows in [`docs/LEDGER.md`](docs/LEDGER.md); a test keeps this table in step
 
 | Gate | Caught | Should have caught |
 |---|---|---|
-| reviewer | 44 | 1 |
+| reviewer | 45 | 1 |
 | owner | 1 | 0 |
 | hook | 2 | 0 |
-| build | 2 | 25 |
+| build | 2 | 26 |
 | test | 1 | 19 |
 | mutation | 2 | 1 |
 | architect | 0 | 2 |
 | CI | 0 | 1 |
 | runtime | 0 | 0 |
-| **Escaped to main** | **17** | |
+| **Escaped to main** | **19** | |
 
-**Headline:** the reviewer caught 44 of 52; 19 of 52 should have been caught by a test; 17 reached main.
+**Headline:** the reviewer caught 45 of 53; 19 of 53 should have been caught by a test; 19 reached main.
 
-About half the findings (25 of 52) should never have been written: mostly docs and claims that
+About half the findings (26 of 53) should never have been written: mostly docs and claims that
 said more than the code did, which the building agent should have checked. Tests missed 19 they
 should have caught, and the code bugs that mattered were all test gaps: the tests were written for
-a model that behaves, not one that cites the wrong field. Of the 17 escapes
-to main, 9 were introduced before CI required a recorded review (REQ-011, #13) and 8 in #13 or
-later: the branch-name gap, documented and still open, and mistakes in the ledger, its tests
-and the session 1 handoff, since fixed.
+a model that behaves, not one that cites the wrong field. Of the 19 escapes
+to main, 9 were introduced before CI required a recorded review (REQ-011, #13) and 10 in #13 or
+later: the branch-name gap, documented and still open, and mistakes in the ledger, its tests,
+the review log and the session 1 handoff, since fixed.
 
 ## What I'd do differently in production
 - **Data stays in the firm's cloud.** Real tenant files hold income and identity data; the model

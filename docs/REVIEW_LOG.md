@@ -123,12 +123,13 @@ nit: 2
 |---|---|---|---|
 | 11 | changes-requested (must 1, should 1, nit 1) | **must:** the escape total was too low: a row introduced in #14 and fixed in #15 was labelled "before PR". Should: nothing tested the "except N" sentence, or that "open for" agrees with the introduced and fixed columns. Nit: "session 2 handoff branch" goes stale at merge. | Fixed all three: row relabelled and totals recounted; two tests added, both seen failing first; the rows now give the exact branch name. |
 | 12 | changes-requested (must 1, should 2, nit 2) | **must:** the `tfc --fake` row said introduced in #13, but it was on main from #12, so the escape total was still too low. Shoulds: one row mixed a branch-only defect with one that was on main; the new test counted a branch name or issue number as "before the review gate". Nits: `ENGINEERING_PROCESS.md` still says "two-hour slice"; "four mistakes" was typed by hand. | Fixed the must and both shoulds (test seen failing first), after checking every "before PR" row against git history. Dropped "four". "Two-hour slice" left for the owner, who limited today's wording changes to two. |
+| 13 | changes-requested (must 1, should 0, nit 1) | **must:** the unescaped-pipe row said introduced in #14, but the copy in this file was on main from #13; the builder's own check in round 12 missed it. Nit: the ledger legend still allowed "this branch". | Fixed both and recounted. The reviewer checked all 52 rows against git and found only this one wrong. |
 
 ```
 REVIEW-SUMMARY
 ref: docs/handoff-end-of-session-2
 verdict: changes-requested
 must: 1
-should: 2
-nit: 2
+should: 0
+nit: 1
 ```
