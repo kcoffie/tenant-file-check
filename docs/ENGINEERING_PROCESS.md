@@ -7,7 +7,13 @@ machines wherever they can be. Each role below is a **gate**: when it fires, how
 **What a machine enforces:** `scripts/gate.sh` (pre-commit hook, and CI's `gates` check, which
 main requires), and since 12-22 that every branch has a recorded review with no `must`
 (CI step *review recorded*, REQ-011). **What is a checklist step:** the design review and the
-owner's merge. The owner can still override CI as repo admin; that is a known gap, not a secret.
+owner's merge.
+
+**Known gaps, stated rather than hidden:** the owner can override CI as repo admin; the review
+summary is pasted by the builder, so CI proves a review is *recorded*, not who ran it; and an
+approval is tied to the branch name, not the commit, so code pushed after approval isn't
+re-checked by CI. The fix for the last one is a `commit:` line in the summary that CI compares
+with the diff.
 
 ## The order of work
 1. **Requirement.** A row in `docs/REQUIREMENTS.md` with an acceptance criterion.

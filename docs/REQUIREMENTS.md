@@ -18,4 +18,4 @@ Status is `planned` until the code lands, then `done`.
 | REQ-008 | Eval: the run over the five files gives the labelled results | Fake-model run matches `data/expected.json`; real-model result recorded in the README | done |
 | REQ-009 | The dashboard and the pipeline share one results format | `docs/sample-results.json` and `docs/results.json` both validate against the same pydantic model | done |
 | REQ-010 | Nothing secret or real in the repo | `.env` is git-ignored; data files are marked synthetic | done |
-| REQ-011 | No branch reaches a PR without a recorded fresh-context review that has no "must" finding | CI fails a non-main branch unless `docs/REVIEW_LOG.md` holds a `REVIEW-SUMMARY` for it whose latest entry has `verdict: approve` and `must: 0` | done |
+| REQ-011 | No branch reaches a PR without a recorded fresh-context review that has no "must" finding | CI fails any branch or PR (only a push to this repo's main is skipped) unless `docs/REVIEW_LOG.md` holds a `REVIEW-SUMMARY` for it whose latest entry has `verdict: approve` and `must: 0` | done |

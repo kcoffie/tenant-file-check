@@ -1,5 +1,9 @@
 """REQ-011: CI refuses a branch with no recorded fresh-context review, or one with a must."""
 
+import subprocess
+import sys
+from pathlib import Path
+
 import pytest
 
 from tfc.review_gate import check
@@ -60,8 +64,26 @@ def test_ref_must_match_exactly() -> None:
 
 
 @pytest.mark.req("REQ-011")
-def test_main_needs_no_review_entry() -> None:
-    assert check("", "main").ok
+def test_no_branch_name_is_waved_through() -> None:
+    # A fork's PR can come from a branch called "main"; CI, not check(), skips this repo's main.
+    for name in ("main", "fix/main", "v1.0"):
+        assert not check("", name).ok
+
+
+@pytest.mark.req("REQ-011")
+@pytest.mark.parametrize(("branch", "code"), [("feat/x", 0), ("feat/other", 1)])
+def test_command_exit_code_follows_the_check(tmp_path: Path, branch: str, code: int) -> None:
+    log = tmp_path / "REVIEW_LOG.md"
+    log.write_text(APPROVED)
+    cmd = [sys.executable, "-m", "tfc.review_gate", branch, str(log)]
+    assert subprocess.run(cmd, capture_output=True).returncode == code
+
+
+@pytest.mark.req("REQ-011")
+def test_ci_skips_the_check_only_for_pushes_to_main() -> None:
+    workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/ci.yml").read_text()
+    assert "if: github.event_name != 'push' || github.ref_name != 'main'" in workflow
+    assert 'run: uv run python -m tfc.review_gate "$BRANCH"' in workflow
 
 
 @pytest.mark.req("REQ-011")

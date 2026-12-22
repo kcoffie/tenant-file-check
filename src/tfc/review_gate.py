@@ -21,8 +21,7 @@ class GateResult:
 
 
 def check(log_text: str, branch: str) -> GateResult:
-    if branch == "main":
-        return GateResult(True, "main is reviewed through its PRs")
+    # No name is waved through here: CI skips this step only for pushes to this repo's main.
     blocks = [m for m in BLOCK.finditer(log_text) if m.group("ref") == branch]
     if not blocks:
         return GateResult(False, f"no review recorded for '{branch}' in docs/REVIEW_LOG.md")
@@ -36,7 +35,8 @@ def check(log_text: str, branch: str) -> GateResult:
 
 
 def main() -> None:
-    log = Path(__file__).resolve().parents[2] / "docs/REVIEW_LOG.md"
+    default_log = Path(__file__).resolve().parents[2] / "docs/REVIEW_LOG.md"
+    log = Path(sys.argv[2]) if len(sys.argv) > 2 else default_log
     result = check(log.read_text(), sys.argv[1])
     print(("PASS: " if result.ok else "FAIL: ") + result.reason)
     sys.exit(0 if result.ok else 1)
