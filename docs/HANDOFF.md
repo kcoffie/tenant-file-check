@@ -3,7 +3,7 @@
 Last updated: 2026-12-22 (end of session 2)
 
 ## State
-- main at 8b1776d (PRs #9 to #17 merged, no open issues); 90 tests with this PR, 13 requirements, all done.
+- main at 8b1776d (PRs #9 to #17 merged, no open issues); 91 tests with this PR, 13 requirements, all done.
 - Open: only this handoff's PR (branch `docs/handoff-end-of-session-2`). Merged branches were
   deleted; besides main, this branch is the only one on origin.
 - Scorecard: read the headline in `docs/LEDGER.md` (the README repeats it; tests compute both).
@@ -33,7 +33,7 @@ Last updated: 2026-12-22 (end of session 2)
 
 ## Session record
 - 12-22, session 2: merged #17, deleted the merged branches, corrected the branch count and
-  the escape total, and added two ledger tests. Nothing in `src/` changed. The agent suggested doing step 3 before step 2; the owner hasn't decided.
+  the escape total, and added three ledger tests. Nothing in `src/` changed. The agent suggested doing step 3 before step 2; the owner hasn't decided.
 - 12-22 later: session routine (#15), "How I start a project" README section (#16), Reviews 7
   to 10. Decided to keep the sample's $50 tolerance: the README uses the $50 vs $24 gap as the
   example that values are stakeholder decisions.

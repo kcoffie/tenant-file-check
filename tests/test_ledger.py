@@ -30,6 +30,15 @@ def gates() -> set[str]:
     return set(re.findall(r"`(\w+)`", line))
 
 
+def first_pr(introduced: str) -> int:
+    """The first PR in an "Introduced in" cell; 0 for a commit made before there were PRs."""
+    if introduced.endswith("(no PR)"):
+        return 0
+    match = re.fullmatch(r"#(\d+)(, #\d+)*", introduced)
+    assert match, f"name the PR that introduced it, not {introduced!r}"
+    return int(match.group(1))
+
+
 def headline(rows: list[list[str]]) -> str:
     caught = Counter(first_word(r[CAUGHT]) for r in rows)
     should = Counter(first_word(r[SHOULD]) for r in rows)
@@ -122,11 +131,19 @@ def test_open_for_agrees_with_introduced_and_fixed() -> None:
 @pytest.mark.req("REQ-012")
 def test_escapes_before_and_after_the_review_gate_are_computed() -> None:
     escaped = [r for r in section("Defects") if r[OPEN].startswith("on main")]
-    prs = [re.match(r"#(\d+)", r[1]) for r in escaped]
-    late = sum(m is not None and int(m.group(1)) >= 13 for m in prs)  # #13 added REQ-011
+    late = sum(first_pr(r[1]) >= 13 for r in escaped)  # #13 added REQ-011
     expected = (
         f"Of the {len(escaped)} escapes to main, {len(escaped) - late} were introduced before "
         f"CI required a recorded review (REQ-011, #13) and {late} in #13 or later"
     )
     for text in (LEDGER, (ROOT / "README.md").read_text()):
         assert expected in " ".join(text.split())
+
+
+@pytest.mark.req("REQ-012")
+def test_an_escape_names_the_pr_that_introduced_it() -> None:
+    assert first_pr("#10, #11, #12") == 10
+    assert first_pr("f7c324f (no PR)") == 0
+    for not_a_pr in ("#8 branch", "docs/handoff-end-of-session-2"):
+        with pytest.raises(AssertionError):
+            first_pr(not_a_pr)
