@@ -4,9 +4,11 @@ Last updated: 2026-12-22 (end of session 1, interview day)
 
 ## State
 - main at 11c356c (PRs #9 to #16 merged, all issues closed); 88 tests, 13 requirements, all done.
-- Open: only this handoff's PR. No other branches or PRs.
-- Scorecard (`docs/LEDGER.md`, README): the reviewer caught 37 of 44; 16 of 44 should have been
-  caught by a test; 9 reached main, none since CI started enforcing the review (PR #13).
+- Open: only this handoff's PR. Seven merged branches remain on origin, to delete when the owner
+  says.
+- Scorecard (`docs/LEDGER.md`, README): the reviewer caught 39 of 46; 16 of 46 should have been
+  caught by a test; 9 reached main. All but one before CI started enforcing the review (PR #13);
+  that one, the branch-name gap, is documented and still open (step 3).
 - Tests: all gates green (ruff, mypy strict, pytest with the eval gate); every test is tied to a
   requirement in `docs/REQUIREMENTS.md`.
 - **What runs:** `uv run tfc` on five synthetic tenant files with `claude-opus-5-5`: cited
