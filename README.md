@@ -2,7 +2,7 @@
 
 **A thin, working slice of an AI feature for auditors:** an LLM reads affordable-housing tenant
 files, extracts the fields an auditor checks **with a citation for every value**, Python verifies
-each citation, and plain, hand-written rules decide compliance.
+each citation, and plain Python rules (no model) decide compliance.
 
 Built in one two-hour session to show *how* I run AI-first work: prototype the UI with
 stakeholders, keep the model's job small, and put gates around everything.
@@ -34,10 +34,10 @@ tenant file (.txt)  ->  LLM extraction  ->  citation check  ->  rules (plain Pyt
 |---|---|---|
 | 5 synthetic tenant files, 2 with planted defects | `data/tenants/`, labels in `data/expected.json` | done |
 | Schema: value + document + line per field | `src/tfc/schema.py` | done |
-| Compliance rules, **hand-written by me** | `src/tfc/rules.py` | in progress |
-| Model behind one interface (real Claude + fake for tests) | `src/tfc/model.py` | in progress |
-| Citation check | `src/tfc/citations.py` | in progress |
-| CLI: table per file, tokens and seconds, run log | `src/tfc/cli.py` | in progress |
+| Compliance rules: plain Python, **specified, owned and approved by me** | `src/tfc/rules.py` | done |
+| Model behind one interface (real Claude + fake for tests) | `src/tfc/model.py` | done |
+| Citation check | `src/tfc/citations.py` | done |
+| CLI: table per file, tokens and seconds, run log | `src/tfc/cli.py` | done |
 | Stakeholder dashboard (sample data, same JSON contract) | `docs/index.html` | done (sample data) |
 | Review log | `docs/REVIEW_LOG.md` | after the reviewer pass |
 
@@ -78,7 +78,7 @@ product share one data contract from day one.
 uv sync                      # Python 3.12, deps
 ./scripts/gate.sh            # all gates
 cp .env.example .env         # add ANTHROPIC_API_KEY (git-ignored)
-uv run tfc                   # (in progress) check data/tenants/, print the table, write docs/results.json
+uv run tfc                   # check data/tenants/, print the table, write docs/results.json
 cd docs && python3 -m http.server   # dashboard at http://localhost:8000
 ```
 

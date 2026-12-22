@@ -12,9 +12,9 @@ Status is `planned` until the code lands, then `done`.
 | REQ-002 | A schema for household income (certified and verified), effective date and signature date, each with the document and line it came from | `Extraction` in `src/tfc/schema.py`; money and dates parsed by Python, not the model | done |
 | REQ-003 | LLM extraction behind one small interface, so a fake model can stand in for tests; the API key comes from a git-ignored `.env` | `Model` protocol with `ClaudeModel` and `FakeModel`; tests never call the API | done |
 | REQ-004 | A citation check that rejects any value not found on its cited line, or a line outside the cited document | Rejected values become "Needs review", never "Met" | done |
-| REQ-005 | Rule: certified income matches verified income within a tolerance | Hand-written; Met / Not met / Needs review with a reason | planned |
-| REQ-006 | Rule: the signature date is present and on or before the effective date | Hand-written; Met / Not met / Needs review with a reason | planned |
-| REQ-007 | Output: a table per file with Met / Not met / Needs review, the citation, and tokens and seconds per file | `uv run tfc` prints it and writes a run log line per file | planned |
+| REQ-005 | Rule: certified income matches verified income within a tolerance | Plain Python, no model; Met / Not met / Needs review with a reason | done |
+| REQ-006 | Rule: the signature date is present and on or before the effective date | Plain Python, no model; Met / Not met / Needs review with a reason | done |
+| REQ-007 | Output: a table per file with Met / Not met / Needs review, the citation, and tokens and seconds per file | `uv run tfc` prints it and writes a run log line per file | done |
 | REQ-008 | Eval: the run over the five files gives the labelled results | Fake-model run matches `data/expected.json`; real-model result recorded in the README | planned |
-| REQ-009 | The dashboard and the pipeline share one results format | `docs/sample-results.json` and `docs/results.json` both validate against the same pydantic model | planned |
+| REQ-009 | The dashboard and the pipeline share one results format | `docs/sample-results.json` and `docs/results.json` both validate against the same pydantic model | done |
 | REQ-010 | Nothing secret or real in the repo | `.env` is git-ignored; data files are marked synthetic | done |
