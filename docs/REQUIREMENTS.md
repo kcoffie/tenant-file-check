@@ -20,3 +20,4 @@ Status is `planned` until the code lands, then `done`.
 | REQ-010 | Nothing secret or real in the repo | `.env` is git-ignored; data files are marked synthetic | done |
 | REQ-011 | No branch reaches a PR without a recorded fresh-context review that has no "must" finding | CI fails any branch or PR (only a push to this repo's main is skipped) unless `docs/REVIEW_LOG.md` holds a `REVIEW-SUMMARY` for it whose latest entry has `verdict: approve` and `must: 0` | done |
 | REQ-012 | A ledger shows which gate caught each defect and which should have, so weak gates are visible | `docs/LEDGER.md` rows plus a scorecard that a test recomputes from the rows | done |
+| REQ-013 | Sessions start and end the same way every time, and a session can't end with a stale handoff | `scripts/session_start.sh`, `scripts/session_end.sh` and the `/session-start` and `/session-end` skills; the end check fails on a handoff not dated today or with no numbered next steps | done |

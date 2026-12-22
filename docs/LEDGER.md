@@ -24,17 +24,17 @@ the right one.
 | owner | 1 | 0 |
 | hook | 2 | 0 |
 | build | 1 | 18 |
-| test | 1 | 12 |
-| mutation | 1 | 1 |
+| test | 1 | 13 |
+| mutation | 2 | 1 |
 | architect | 0 | 2 |
 | CI | 0 | 1 |
 | runtime | 0 | 0 |
 | **Escaped to main** | **9** | |
 
-**Headline:** the reviewer caught 31 of 37; 12 of 37 should have been caught by a test; 9 reached main.
+**Headline:** the reviewer caught 31 of 38; 13 of 38 should have been caught by a test; 9 reached main.
 
-**What it says (12-22):** About half the findings (18 of 37) should never have been written: mostly docs and claims that
-said more than the code did, which the building agent should have checked. Tests missed 12 they
+**What it says (12-22):** About half the findings (18 of 38) should never have been written: mostly docs and claims that
+said more than the code did, which the building agent should have checked. Tests missed 13 they
 should have caught, and the code bugs that mattered were all test gaps: the tests were written for
 a model that behaves, not one that cites the wrong field. Every escape to main predates running the
 review before the PR (REQ-011) except one: the branch-name gap, documented and still open.
@@ -79,6 +79,7 @@ review before the PR (REQ-011) except one: the branch-name gap, documented and s
 | 12-22 | this branch | this branch | "Every escape predates REQ-011 except two" was wrong: only one is after it | reviewer | build | before PR |
 | 12-22 | this branch | this branch | Two ledger rows rested on inference, not on the logs | reviewer | build | before PR |
 | 12-22 | this branch | this branch | The Reviews table was not tied to the reviewer rows (a wrong must count passed) | reviewer (mutation) | test | before PR |
+| 12-22 | #8 branch | #8 branch | Session-check mutant "always exit 0" survived: the same gap Review 3 found in the review gate, repeated | mutation | test (a recorded lesson, not applied) | before commit |
 
 ## Reviews
 | Date | Ref | Verdict | Must | Should | Nit |
