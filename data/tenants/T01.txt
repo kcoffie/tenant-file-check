@@ -1,0 +1,24 @@
+SYNTHETIC TEST DATA - not a real person, property or employer.
+Tenant file T01 - Maple Court Apartments (fictional), Unit 101
+
+=== DOCUMENT: HUD-50059 Owner's Certification of Compliance ===
+Section A - Household
+Head of household: Avery Sample
+Household members: 2
+Section B - Certification
+Type of action: Annual recertification
+Effective date: 01/01/2027
+Section C - Income
+Total annual household income: $34,200.00
+Section D - Signatures
+Head of household signature: Avery Sample (signed)
+Date signed: 12/10/2026
+Owner/agent signature: Property Manager (signed)
+
+=== DOCUMENT: Verification of Employment ===
+Employer: Lakeside Grocery (fictional)
+Employee: Avery Sample
+Position: Full-time
+Gross annual earnings: $34,200.00
+Verified by: Payroll Office
+Date verified: 11/20/2026

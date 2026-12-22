@@ -1,0 +1,8 @@
+{
+  "_note": "Eval labels for the planted defects. T02: income mismatch. T04: missing signature date. T03 differs by $20 (inside the tolerance) on purpose.",
+  "T01": {"income_matches": "Met", "signature_on_time": "Met"},
+  "T02": {"income_matches": "Not met", "signature_on_time": "Met"},
+  "T03": {"income_matches": "Met", "signature_on_time": "Met"},
+  "T04": {"income_matches": "Met", "signature_on_time": "Not met"},
+  "T05": {"income_matches": "Met", "signature_on_time": "Met"}
+}

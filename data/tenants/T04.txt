@@ -1,0 +1,24 @@
+SYNTHETIC TEST DATA - not a real person, property or employer.
+Tenant file T04 - Maple Court Apartments (fictional), Unit 112
+
+=== DOCUMENT: HUD-50059 Owner's Certification of Compliance ===
+Section A - Household
+Head of household: Devon Testcase
+Household members: 4
+Section B - Certification
+Type of action: Annual recertification
+Effective date: 01/01/2027
+Section C - Income
+Total annual household income: $45,900.00
+Section D - Signatures
+Head of household signature: Devon Testcase (signed)
+Date signed: 
+Owner/agent signature: Property Manager (signed)
+
+=== DOCUMENT: Verification of Employment ===
+Employer: Hillcrest School District (fictional)
+Employee: Devon Testcase
+Position: Full-time
+Gross annual earnings: $45,900.00
+Verified by: Payroll Office
+Date verified: 11/25/2026

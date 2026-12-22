@@ -1,0 +1,24 @@
+SYNTHETIC TEST DATA - not a real person, property or employer.
+Tenant file T03 - Maple Court Apartments (fictional), Unit 305
+
+=== DOCUMENT: HUD-50059 Owner's Certification of Compliance ===
+Section A - Household
+Head of household: Casey Placeholder
+Household members: 1
+Section B - Certification
+Type of action: Annual recertification
+Effective date: 02/01/2027
+Section C - Income
+Total annual household income: $27,560.00
+Section D - Signatures
+Head of household signature: Casey Placeholder (signed)
+Date signed: 01/12/2027
+Owner/agent signature: Property Manager (signed)
+
+=== DOCUMENT: Verification of Employment ===
+Employer: Riverbend Transit (fictional)
+Employee: Casey Placeholder
+Position: Full-time
+Gross annual earnings: $27,580.00
+Verified by: Payroll Office
+Date verified: 12/30/2026
