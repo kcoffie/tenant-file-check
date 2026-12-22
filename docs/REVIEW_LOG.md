@@ -39,8 +39,8 @@ that way, and it took three rounds.
 | Round | Verdict | Findings | Action |
 |---|---|---|---|
 | 2 | changes-requested (must 1, should 5, nit 2) | **must:** the new process doc said rules are "enforced by machines, not memory", but the review step (the one that slipped) was still memory: main only required the gates check. Shoulds: overstated bug claim; unbacked "reviewed before its PR"; `tfc --fake` writes into the repo; reviewer passes not in the agent; architect had no input or output location. | Added **REQ-011**: a CI step fails any branch without a recorded approving review with must 0. Fixed every should. |
-| 3 | changes-requested (must 2, should 3, nit 1) | **must:** a PR from a fork whose branch is named `main` passed the gate via a `main` shortcut. **must:** README said local and CI "green" were the same; CI now has one more step. Should: a mutant making the command always exit 0 survived. Should: docs overstated what CI proves. | Removed the shortcut; CI skips only pushes to this repo's main. Tested the exit code and the workflow condition. Documented the known gaps (admin override, self-reported summary, approval tied to the branch name). |
-| 4 | **approve** (must 0, should 3, nit 2) | Should: the workflow test was a substring check (`|| true` or `continue-on-error` would pass it). Should: template said `ref: <branch or PR>`, the gate needs the exact branch. Should: a reused branch name inherits an old approval. Nits: default log path untested; "one check" is really one step. | Fixed the three shoulds and the wording nit after approval (doc wording and a stricter test only). Default log path: left, since a wrong path fails closed on every branch at once. |
+| 3 | changes-requested (must 2, should 3, nit 1) | **must:** a PR from a fork whose branch is named `main` passed the gate via a `main` shortcut. **must:** README said local and CI "green" were the same; CI now has one more step. Should: a mutant making the command always exit 0 survived. Should: docs overstated what CI proves. Should: an approval is tied to the branch name, not the commit, so code pushed after approval passes. | Removed the shortcut; CI skips only pushes to this repo's main. Tested the exit code and the workflow condition. Documented the known gaps (admin override, self-reported summary, approval tied to the branch name). |
+| 4 | **approve** (must 0, should 3, nit 2) | Should: the workflow test was a substring check (`\|\| true` or `continue-on-error` would pass it). Should: template said `ref: <branch or PR>`, the gate needs the exact branch. Should: a reused branch name inherits an old approval. Nits: default log path untested; "one check" is really one step. | Fixed the three shoulds and the wording nit after approval (doc wording and a stricter test only). Default log path: left, since a wrong path fails closed on every branch at once. |
 
 **Lesson:** each round found something real in a change meant to *fix* the process. Writing a
 rule down was not enough; enforcing it in CI was not enough either until a reviewer attacked
@@ -53,4 +53,20 @@ verdict: approve
 must: 0
 should: 3
 nit: 2
+```
+
+## Reviews 5 and 6: branch `docs/gate-ledger`, 12-22, before its PR was opened
+
+| Round | Verdict | Findings | Action |
+|---|---|---|---|
+| 5 | changes-requested (must 1, should 5, nit 3) | **must:** the first ledger left out 9 logged findings and mixed counting units, so its headline was wrong. Shoulds: a row double-counted the late review and hid that #12 merged unreviewed; the test let typos and prose numbers drift; an unescaped `\|\|` broke a table row on GitHub; "Ref" meant two things; three rows were unsourced. | Rebuilt the ledger one row per finding with Introduced in / Fixed in; the test recomputes the scorecard, the headline and the README copies, and checks every gate and open-for word. |
+| 6 | **approve** (must 0, should 4, nit 3) | Shoulds: missing scorecard rows weren't caught; "except two" escapes was wrong (one); two rows rested on inference; the Reviews table wasn't tied to the reviewer rows. Nits: "every defect" wording, a non-PR "introduced in", a documented gap counted as an escape. | Fixed all four shoulds and two nits after approval (tests and wording only). Left: a separate "accepted" open-for value for documented gaps. |
+
+```
+REVIEW-SUMMARY
+ref: docs/gate-ledger
+verdict: approve
+must: 0
+should: 4
+nit: 3
 ```

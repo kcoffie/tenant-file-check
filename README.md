@@ -59,6 +59,31 @@ One script, [`scripts/gate.sh`](scripts/gate.sh), runs locally and in CI, so the
 CI's required `gates` check adds one step of its own: a branch fails until a reviewer approval is recorded for it (REQ-011).
 The full order of work is in [`docs/ENGINEERING_PROCESS.md`](docs/ENGINEERING_PROCESS.md), including the day the process slipped.
 
+## Gate scorecard: are the gates doing their jobs?
+Every defect found today (each must or should review finding, and each build break), scored by the gate that caught it and the gate that should have.
+Full rows in [`docs/LEDGER.md`](docs/LEDGER.md); a test keeps this table in step with them.
+
+| Gate | Caught | Should have caught |
+|---|---|---|
+| reviewer | 31 | 0 |
+| owner | 1 | 0 |
+| hook | 2 | 0 |
+| build | 1 | 18 |
+| test | 1 | 12 |
+| mutation | 1 | 1 |
+| architect | 0 | 2 |
+| CI | 0 | 1 |
+| runtime | 0 | 0 |
+| **Escaped to main** | **9** | |
+
+**Headline:** the reviewer caught 31 of 37; 12 of 37 should have been caught by a test; 9 reached main.
+
+About half the findings (18 of 37) should never have been written: mostly docs and claims that
+said more than the code did, which the building agent should have checked. Tests missed 12 they
+should have caught, and the code bugs that mattered were all test gaps: the tests were written for
+a model that behaves, not one that cites the wrong field. Every escape to main predates running the
+review before the PR (REQ-011) except one: the branch-name gap, documented and still open.
+
 ## Why the dashboard came first
 On a real AI project, stakeholders react to a screen, not to a pipeline. The dashboard is what an
 auditor would open on an engagement: the overview (how many files, how many exceptions), what needs
@@ -102,7 +127,8 @@ after the reviewer's fixes made the citation check stricter. Run logs are in `ru
 **What runs:** `uv run tfc` reads five tenant files, extracts four cited values per file, checks
 every citation in Python, applies two plain-Python rules, and writes a table, a run log and the
 dashboard's "Latest real run" data.
-**What broke:** see `docs/LOG.md`. Each break was caught by a gate or by checking a result
+**What broke:** see `docs/LOG.md`, and [`docs/LEDGER.md`](docs/LEDGER.md) for which gate caught each defect
+and which should have. The scores are in the Gate scorecard above. Each break was caught by a gate or by checking a result
 instead of trusting it.
 **Not proven yet:** five clean synthetic files say nothing about scanned PDFs, messy layouts or
 real volume. The next step is a labelled eval set of real (de-identified) files.
