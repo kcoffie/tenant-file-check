@@ -8,7 +8,7 @@ Built in one two-hour session to show *how* I run AI-first work: prototype the U
 stakeholders, keep the model's job small, and put gates around everything.
 Synthetic data only. This is a prototype, not a product.
 
-**Dashboard prototype:** [`docs/index.html`](docs/index.html) (GitHub Pages link once published)
+**Dashboard prototype (live):** https://kcoffie.github.io/tenant-file-check/ (click any row to drill in)
 
 ---
 

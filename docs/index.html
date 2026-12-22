@@ -86,6 +86,7 @@
             border: 1px solid var(--line); border-radius: 8px; padding: 8px 0; overflow: auto; margin: 0; }
   pre.doc span { display: block; padding: 0 10px; }
   pre.doc span.hit { background: var(--mark); }
+  pre.doc span.miss { background: var(--crit-bg); box-shadow: inset 3px 0 var(--crit); }
   pre.doc b { display: inline-block; width: 2.2em; color: var(--text-2); font-weight: 400; user-select: none; }
   .decision { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .decision button { font: inherit; padding: 6px 12px; border-radius: 6px; cursor: pointer;
@@ -226,7 +227,7 @@ function render() {
 function openDrawer(id) {
   const x = data.files.find(f => f.id === id); if (!x) return;
   const lines = (x.document_text || "").split("\n");
-  const hits = new Set(Object.values(x.fields).map(v => v.line).filter(Boolean));
+  const hits = new Map(Object.values(x.fields).filter(v => v.line).map(v => [v.line, v.citation_ok]));
   const fieldRows = Object.entries(x.fields).map(([k, v]) => `
     <div class="fieldrow"><div class="name">${FIELD_NAMES[k] || k}</div>
       <div><b>${v.text ? esc(v.text) : "<span class='bad'>not found</span>"}</b>
@@ -242,8 +243,8 @@ function openDrawer(id) {
     <div style="margin-top:6px">${chip(x.overall)}</div>
     <h4>Rules</h4>${ruleRows}
     <h4>Extracted values</h4>${fieldRows}
-    <h4>Source document (cited lines highlighted)</h4>
-    <pre class="doc">${lines.map((l, i) => `<span class="${hits.has(i + 1) ? "hit" : ""}"><b>${i + 1}</b>${esc(l)}</span>`).join("")}</pre>
+    <h4>Source document (yellow: citation verified · red: value not on cited line)</h4>
+    <pre class="doc">${lines.map((l, i) => `<span class="${hits.has(i + 1) ? (hits.get(i + 1) ? "hit" : "miss") : ""}"><b>${i + 1}</b>${esc(l)}</span>`).join("")}</pre>
     <h4>Auditor decision</h4>
     <div class="decision">
       <button data-d="Accepted">Accept result</button><button data-d="Overridden">Override</button>
