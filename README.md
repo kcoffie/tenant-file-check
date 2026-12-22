@@ -59,6 +59,29 @@ One script, [`scripts/gate.sh`](scripts/gate.sh), runs locally and in CI, so the
 CI's required `gates` check adds one step of its own: a branch fails until a reviewer approval is recorded for it (REQ-011).
 The full order of work is in [`docs/ENGINEERING_PROCESS.md`](docs/ENGINEERING_PROCESS.md), including the day the process slipped.
 
+## Gate scorecard: are the gates doing their jobs?
+Every defect found today, scored by the gate that caught it and the gate that should have.
+Full rows in [`docs/LEDGER.md`](docs/LEDGER.md); a test keeps this table in step with them.
+
+| Gate | Caught | Should have caught |
+|---|---|---|
+| reviewer | 27 | 0 |
+| owner | 1 | 0 |
+| hook | 2 | 0 |
+| build | 1 | 16 |
+| test | 1 | 10 |
+| mutation | 1 | 1 |
+| architect | 0 | 2 |
+| CI | 0 | 1 |
+| runtime | 0 | 0 |
+| **Escaped to main** | **9** | |
+
+**Headline:** the reviewer caught 27 of 33; 10 of 33 should have been caught by a test; 9 reached main.
+
+The tests are the weak gate: they were written for a model that behaves, not one that cites the
+wrong field. Every escape to main predates running the review before the PR (REQ-011), except two
+still open and documented.
+
 ## Why the dashboard came first
 On a real AI project, stakeholders react to a screen, not to a pipeline. The dashboard is what an
 auditor would open on an engagement: the overview (how many files, how many exceptions), what needs
@@ -103,7 +126,7 @@ after the reviewer's fixes made the citation check stricter. Run logs are in `ru
 every citation in Python, applies two plain-Python rules, and writes a table, a run log and the
 dashboard's "Latest real run" data.
 **What broke:** see `docs/LOG.md`, and [`docs/LEDGER.md`](docs/LEDGER.md) for which gate caught each defect
-and which should have (the reviewer caught 10 of 16; 7 should have been tests). Each break was caught by a gate or by checking a result
+and which should have. The scores are in the Gate scorecard above. Each break was caught by a gate or by checking a result
 instead of trusting it.
 **Not proven yet:** five clean synthetic files say nothing about scanned PDFs, messy layouts or
 real volume. The next step is a labelled eval set of real (de-identified) files.
